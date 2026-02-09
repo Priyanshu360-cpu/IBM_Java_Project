@@ -3,7 +3,7 @@
 
 Welcome to the **Java Case Study exercise for Employment System**.  
 
-This exercise includes **eight user stories**. You are required to implement these features and submit your results. Before starting, review the **Architecture Overview** for the Employment System.
+This exercise includes **eight user stories**. Before starting, review the **Architecture Overview** for the Employment System.
 
 ---
 
@@ -15,7 +15,8 @@ This exercise includes **eight user stories**. You are required to implement the
 5. [Java Configuration vs XML](#java-configuration-vs-xml)
 6. [How to Work With the Project](#how-to-work-with-the-project)
 7. [Running the Application](#running-the-application)
-8. [Next Steps / TODO](#next-steps--todo)
+8. [Branching & Merge Workflow](#branching--merge-workflow)
+9. [Next Steps / TODO](#next-steps--todo)
 
 ---
 
@@ -66,6 +67,7 @@ This system manages employees and their compensation. It demonstrates best pract
    Represents database tables as Java classes with JPA annotations.
 
 **Example Structure:**
+
 ```
 
 com.ibm.casestudy
@@ -92,6 +94,7 @@ com.ibm.casestudy
 
 ### Spring MVC Configuration (`WebMvcConfig.java`)
 - **Annotation-based configuration**
+
 ```java
 @Configuration
 @EnableWebMvc
@@ -236,6 +239,77 @@ http://localhost:8080/casestudy/
 
 ---
 
+## Branching & Merge Workflow
+
+To ensure smooth collaboration, follow this **Git workflow**:
+
+### 1. Clone Repository
+
+```bash
+git clone <repository_url>
+cd casestudy
+```
+
+### 2. Check out `main` (or `master`) branch
+
+```bash
+git checkout main
+git pull origin main
+```
+
+### 3. Create a Feature Branch
+
+Use a descriptive name for your feature or user story.
+
+```bash
+git checkout -b feature/add-employee-module
+```
+
+### 4. Work on Your Feature
+
+* Implement your code in the appropriate layer (Controller/Service/Repository)
+* Test locally
+
+### 5. Stage & Commit Changes
+
+```bash
+git add .
+git commit -m "US1.2: Implement Add Employee feature"
+```
+
+### 6. Push Feature Branch
+
+```bash
+git push origin feature/add-employee-module
+```
+
+### 7. Create Merge Request / Pull Request
+
+* Go to GitHub/GitLab/Bitbucket
+* Open a Pull Request (PR) from your feature branch → `main`
+* Add description, reference user story
+* Assign reviewers
+
+### 8. Review & Merge
+
+* After review, merge the PR into `main`
+* Delete the feature branch (optional)
+
+### 9. Update Local `main`
+
+```bash
+git checkout main
+git pull origin main
+```
+
+**Tips:**
+
+* Always work on feature branches, never directly on `main`
+* Keep commits small and descriptive
+* Pull frequently to stay updated with `main`
+
+---
+
 ## Next Steps / TODO
 
 * Implement **Employee Management Module**
@@ -261,3 +335,7 @@ http://localhost:8080/casestudy/
 * [x] View Resolver for JSP pages
 * [x] Home page template ready
 * [x] Layered architecture (Controller-Service-Repository) in place
+* [x] Branching & merge workflow documented
+
+
+
