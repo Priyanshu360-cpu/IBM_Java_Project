@@ -1,0 +1,264 @@
+
+# Java Case Study – Employment System
+
+Welcome to the **Java Case Study exercise for Employment System**.  
+
+This exercise includes **eight user stories**. You are required to implement these features and submit your results. Before starting, review the **Architecture Overview** for the Employment System.
+
+---
+
+## Table of Contents
+1. [Project Overview](#project-overview)
+2. [Architecture Overview](#architecture-overview)
+3. [Project Setup & Current Implementation](#project-setup--current-implementation)
+4. [Layered Architecture & Patterns](#layered-architecture--patterns)
+5. [Java Configuration vs XML](#java-configuration-vs-xml)
+6. [How to Work With the Project](#how-to-work-with-the-project)
+7. [Running the Application](#running-the-application)
+8. [Next Steps / TODO](#next-steps--todo)
+
+---
+
+## Project Overview
+
+**Purpose:**  
+This system manages employees and their compensation. It demonstrates best practices for:
+
+- Spring MVC  
+- Spring Data JPA  
+- Hibernate ORM  
+- Java EE technologies (JSP, JSTL, Servlets)  
+- Layered architecture (Controller-Service-Repository)  
+
+**Technology Stack:**
+
+- Java 8  
+- Spring Framework 5.x  
+- Spring MVC / Spring Data JPA  
+- Hibernate 5.x  
+- Maven  
+- Apache Tomcat 9  
+- MySQL  
+- JSP + JSTL  
+
+---
+
+## Architecture Overview
+
+**Goals:**
+
+- **Layered Architecture**: Presentation, Service, and Repository layers are independent for parallel development.  
+- **Low Coupling / High Cohesion**: Components are loosely coupled and highly focused.  
+- **Separation of Concerns**: Responsibilities are distributed across layers.  
+
+**Layers:**
+
+1. **Controller (Presentation Layer)**  
+   Handles HTTP requests, prepares the model, and returns views (JSP pages).
+
+2. **Service Layer**  
+   Business logic, validation, and transactions are handled here.
+
+3. **Repository / DAO Layer**  
+   Communicates with the database via Spring Data JPA repositories.
+
+4. **Model / Entity Layer**  
+   Represents database tables as Java classes with JPA annotations.
+
+**Example Structure:**
+```
+
+com.ibm.casestudy
+│
+├── controller
+├── service
+├── repository
+├── model
+└── config
+
+````
+
+---
+
+## Project Setup & Current Implementation
+
+### Maven Dependencies
+- Spring MVC / Context / ORM  
+- Spring Data JPA  
+- Hibernate Core  
+- MySQL Connector  
+- JSP / JSTL  
+- JUnit 5  
+
+### Spring MVC Configuration (`WebMvcConfig.java`)
+- **Annotation-based configuration**
+```java
+@Configuration
+@EnableWebMvc
+@ComponentScan(basePackages = "com.ibm.controller")
+public class WebMvcConfig {
+    @Bean
+    public InternalResourceViewResolver viewResolver() {
+        InternalResourceViewResolver vr = new InternalResourceViewResolver();
+        vr.setPrefix("/WEB-INF/vistas/");
+        vr.setSuffix(".jsp");
+        return vr;
+    }
+}
+````
+
+### JPA / Hibernate Configuration (`PersistanceConfig.java`)
+
+* **Annotation-based, no XML required**
+
+```java
+@Configuration
+@EnableTransactionManagement
+@ComponentScan(basePackages = "com.ibm")
+@EnableJpaRepositories(basePackages = "com.ibm.casestudy.repository")
+public class PersistanceConfig {
+    @Bean
+    public DataSource dataSource() { ... }
+
+    @Bean
+    public LocalContainerEntityManagerFactoryBean entityManagerFactory() { ... }
+
+    @Bean
+    public PlatformTransactionManager transactionManager(EntityManagerFactory emf) {
+        return new JpaTransactionManager(emf);
+    }
+
+    @Bean
+    public PersistenceExceptionTranslationPostProcessor exceptionTranslation() {
+        return new PersistenceExceptionTranslationPostProcessor();
+    }
+}
+```
+
+---
+
+## Layered Architecture & Patterns
+
+**Patterns used:**
+
+* **Repository Pattern:**
+  Interface-based data access using Spring Data JPA.
+  Example: `EmployeeRepository extends JpaRepository<Employee, Long>`
+
+* **Service Pattern:**
+  Encapsulates business logic.
+  Example: `EmployeeService` with `addEmployee()`, `findEmployee()` methods.
+
+* **Controller Pattern:**
+  Handles HTTP requests and returns model + view.
+  Example: `EmployeeController` with `@GetMapping` and `@PostMapping` methods.
+
+**Advantages of this pattern:**
+
+* Clear separation of concerns
+* Easier testing (unit & integration)
+* Flexible and maintainable code
+
+---
+
+## Java Configuration vs XML
+
+* **Traditional XML (`web.xml`)** was used earlier for defining servlet contexts, filters, and beans.
+* **Current approach:**
+
+  * Java annotation-based configuration (`@Configuration`, `@EnableWebMvc`, `@ComponentScan`)
+  * DispatcherServlet and Spring context initialized via `web.xml` only to bootstrap
+  * All beans, JPA configuration, transaction management, and view resolvers are defined in Java classes
+
+**Benefits of Java-based configuration:**
+
+* Type safety
+* Easier refactoring
+* No XML clutter
+* IDE-friendly (auto-completion, validation)
+
+---
+
+## How to Work With the Project
+
+1. **Folder Structure**
+
+```
+src/main/java/com/ibm/casestudy
+│
+├── controller   # Handles HTTP requests
+├── service      # Business logic
+├── repository   # Spring Data JPA Repositories
+├── model        # Entities representing DB tables
+└── config       # Spring MVC & JPA configurations
+```
+
+2. **Adding Entities**
+
+* Place entity class in `model`
+* Annotate with `@Entity` and define `@Id`
+
+3. **Adding Repository**
+
+* Create interface in `repository`
+* Extend `JpaRepository<Entity, ID>`
+
+4. **Adding Service**
+
+* Annotate with `@Service`
+* Inject repository via `@Autowired`
+* Define business methods
+
+5. **Adding Controller**
+
+* Annotate with `@Controller`
+* Map HTTP requests via `@RequestMapping` / `@GetMapping` / `@PostMapping`
+
+---
+
+## Running the Application
+
+1. Clone the repository.
+2. Build using Maven:
+
+```bash
+mvn clean install
+```
+
+3. Deploy on **Apache Tomcat 9** (or any compatible server).
+4. Start Tomcat and access the homepage:
+
+```
+http://localhost:8080/casestudy/
+```
+
+5. Use homepage forms to insert/fetch data from DB.
+
+---
+
+## Next Steps / TODO
+
+* Implement **Employee Management Module**
+* Implement **Compensation Module**
+* Add input validations using **JSR-303 annotations**
+* Implement REST APIs for Employee and Compensation
+* Optional: Migrate to **Spring Boot** for simpler setup
+
+---
+
+## Notes
+
+* MySQL must be running; update credentials in `PersistanceConfig.java`
+* Hibernate `hbm2ddl.auto=update` is for development only
+
+---
+
+## Status
+
+* [x] Spring MVC project setup
+* [x] Database connection (MySQL) configured
+* [x] JPA/Hibernate configured
+* [x] DispatcherServlet configured
+* [x] View Resolver for JSP pages
+* [x] Home page template ready
+* [x] Layered architecture (Controller-Service-Repository) in place
