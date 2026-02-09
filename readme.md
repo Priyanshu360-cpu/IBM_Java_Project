@@ -1,5 +1,5 @@
 
-# Java Case Study – Employment System
+# IBM Java Case Study – Employment System
 
 Welcome to the **Java Case Study exercise for Employment System**.  
 
@@ -242,7 +242,6 @@ http://localhost:8080/casestudy/
 * Implement **Compensation Module**
 * Add input validations using **JSR-303 annotations**
 * Implement REST APIs for Employee and Compensation
-* Optional: Migrate to **Spring Boot** for simpler setup
 
 ---
 
