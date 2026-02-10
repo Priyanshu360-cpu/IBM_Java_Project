@@ -1,38 +1,44 @@
 package com.ibm.casestudy;
 
+import com.ibm.casestudy.dto.UserDTO;
 import com.ibm.casestudy.model.User;
 import com.ibm.casestudy.service.UserService;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+
+import javax.validation.Valid;
+import java.util.List;
 
 @Controller
 public class HomeController {
 
-    private final UserService userService;
+    @Autowired
+    private UserService service;
 
-    public HomeController(UserService userService) {
-        this.userService = userService;
-    }
-
-    // show page + list users
     @GetMapping("/")
-    public String home(Model model) {
-        model.addAttribute("users", userService.findAll());
+    public String showUsers(Model model) {
+        List<User> users = service.getAllUsers();
+        model.addAttribute("users", users);
+        model.addAttribute("userDTO", new UserDTO());
         return "home";
     }
 
-    // insert user
     @PostMapping("/add")
-    public String addUser(@RequestParam String name,
-                          @RequestParam String email) {
-
-        User u = new User();
-        u.setName(name);
-        u.setEmail(email);
-
-        userService.save(u);
+    public String addUser(@Valid @ModelAttribute("userDTO") UserDTO userDTO,
+                          BindingResult result,
+                          Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("users", service.getAllUsers());
+            return "home";
+        }
+        service.addUser(userDTO);
         return "redirect:/";
     }
 }
+
