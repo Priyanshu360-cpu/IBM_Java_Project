@@ -1,28 +1,27 @@
 package com.ibm.casestudy.service;
 
-import java.util.List;
-
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
+import com.ibm.casestudy.dto.UserDTO;
 import com.ibm.casestudy.model.User;
 import com.ibm.casestudy.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
-@Transactional
 public class UserService {
 
-    private final UserRepository repo;
+    @Autowired
+    private UserRepository repo;
 
-    public UserService(UserRepository repo) {
-        this.repo = repo;
+    public void addUser(UserDTO dto) {
+        User user = new User();
+        user.setName(dto.getName());
+        user.setEmail(dto.getEmail());
+        repo.save(user);
     }
 
-    public User save(User user) {
-        return repo.save(user);
-    }
-
-    public List<User> findAll() {
+    public List<User> getAllUsers() {
         return repo.findAll();
     }
 }
