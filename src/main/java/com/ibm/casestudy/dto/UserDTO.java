@@ -1,23 +1,62 @@
 package com.ibm.casestudy.dto;
 
-import javax.validation.constraints.Email;
+import java.util.Date;
+
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Past;
 import javax.validation.constraints.Size;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 public class UserDTO {
 
+
+	@NotBlank(message = "Name is required")
+    @Size(min = 2, max = 50, message = "First Name must be 2-50 characters")
+    private String firstName;
+    
     @NotBlank(message = "Name is required")
-    @Size(min = 2, max = 50, message = "Name must be 2-50 characters")
-    private String name;
+    @Size(min = 2, max = 50, message = "Last Name must be 2-50 characters")
+    private String lastName;
 
-    @NotBlank(message = "Email is required")
-    @Email(message = "Email should be valid")
-    private String email;
+    @Size(min = 0, max = 50, message = "Middle Name must not exceed 50 characters")
+    private String middleName;
+    
+    @NotBlank(message="Date of Birth cant be empty")
+    @Past(message = "Date of Birth must be in the past")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")  // <-- THIS IS IMPORTANT
+    private Date birthDate;
+    
+    public String getFirstName() {
+		return firstName;
+	}
 
-    // Getters & Setters
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+	public String getLastName() {
+		return lastName;
+	}
+
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+
+	public String getMiddleName() {
+		return middleName;
+	}
+
+	public void setMiddleName(String middleName) {
+		this.middleName = middleName;
+	}
+
+	public Date getBirthDate() {
+		return birthDate;
+	}
+
+	public void setBirthDate(Date birthDate) {
+		this.birthDate = birthDate;
+	}
+
 }

@@ -1,4 +1,5 @@
-package com.ibm.casestudy;
+package com.ibm.casestudy.controller;
+
 
 import com.ibm.casestudy.dto.UserDTO;
 import com.ibm.casestudy.model.User;
@@ -16,17 +17,17 @@ import javax.validation.Valid;
 import java.util.List;
 
 @Controller
-public class HomeController {
+public class UserController {
 
     @Autowired
     private UserService service;
 
-    @GetMapping("/")
+    @GetMapping("/user")
     public String showUsers(Model model) {
         List<User> users = service.getAllUsers();
         model.addAttribute("users", users);
         model.addAttribute("userDTO", new UserDTO());
-        return "home";
+        return "userform";
     }
 
     @PostMapping("/add")
@@ -35,10 +36,10 @@ public class HomeController {
                           Model model) {
         if (result.hasErrors()) {
             model.addAttribute("users", service.getAllUsers());
-            return "home";
+            return "userform";
         }
         service.addUser(userDTO);
-        return "redirect:/";
+        return "redirect:/user";
     }
 }
 

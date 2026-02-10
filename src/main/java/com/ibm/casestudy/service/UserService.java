@@ -16,8 +16,10 @@ public class UserService {
 
     public void addUser(UserDTO dto) {
         User user = new User();
-        user.setName(dto.getName());
-        user.setEmail(dto.getEmail());
+        user.setFirstName(dto.getFirstName());
+        user.setLastName(dto.getLastName());
+        user.setMiddleName(dto.getMiddleName());
+        user.setBirthDate(dto.getBirthDate()); 
         repo.save(user);
     }
 
