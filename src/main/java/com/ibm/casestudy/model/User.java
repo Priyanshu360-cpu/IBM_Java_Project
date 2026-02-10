@@ -1,5 +1,7 @@
 package com.ibm.casestudy.model;
 
+import java.util.Date;
+
 import javax.persistence.*;
 
 @Entity
@@ -11,18 +13,46 @@ public class User {
     private Long id;
 
     @Column(nullable = false)
-    private String name;
+    private String firstName;
 
-    @Column(nullable = false, unique = true)
-    private String email;
+	@Column(nullable = false)
+    private String lastName;
+    
+	@Column(nullable=true)
+	private String middleName;
+	
+	@Column(nullable=false)
+	private Date birthDate;
+	
+	// getters and setters are applied below 
+	
+	public String getMiddleName() {
+		return middleName;
+	}
+	public void setMiddleName(String middleName) {
+		this.middleName = middleName;
+	}
+	public Date getBirthDate() {
+		return birthDate;
+	}
+	public void setBirthDate(Date birthDate) {
+		this.birthDate = birthDate;
+	}
+	
 
-    // getters & setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public String getFirstName() {
+		return firstName;
+	}
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+	public String getLastName() {
+		return lastName;
+	}
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
 }
