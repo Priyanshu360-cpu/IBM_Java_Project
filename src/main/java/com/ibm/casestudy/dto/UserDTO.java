@@ -3,7 +3,7 @@ package com.ibm.casestudy.dto;
 import java.util.Date;
 
 import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Past;
+import javax.validation.constraints.PastOrPresent;
 import javax.validation.constraints.Size;
 
 import org.springframework.format.annotation.DateTimeFormat;
@@ -23,9 +23,12 @@ public class UserDTO {
     private String middleName;
     
     @NotBlank(message="Date of Birth cant be empty")
-    @Past(message = "Date of Birth must be in the past")
+    @PastOrPresent(message="Date of Birth cannot be in the future")
     @DateTimeFormat(pattern = "yyyy-MM-dd")  // <-- THIS IS IMPORTANT
     private Date birthDate;
+    
+    @NotBlank(message="Position cant be empty")
+    private String position;
     
     public String getFirstName() {
 		return firstName;
@@ -37,6 +40,14 @@ public class UserDTO {
 
 	public String getLastName() {
 		return lastName;
+	}
+
+	public String getPosition() {
+		return position;
+	}
+
+	public void setPosition(String position) {
+		this.position = position;
 	}
 
 	public void setLastName(String lastName) {

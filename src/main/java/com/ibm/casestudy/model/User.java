@@ -24,8 +24,17 @@ public class User {
 	@Column(nullable=false)
 	private Date birthDate;
 	
+	@Column(nullable = false)
+	private String position;
+	
 	// getters and setters are applied below 
 	
+	public String getPosition() {
+		return position;
+	}
+	public void setPosition(String position) {
+		this.position = position;
+	}
 	public String getMiddleName() {
 		return middleName;
 	}

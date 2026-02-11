@@ -1,7 +1,21 @@
 package com.ibm.casestudy.repository;
 
-import com.ibm.casestudy.model.User;
-import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import com.ibm.casestudy.model.User;
+
+@Repository
 public interface UserRepository extends JpaRepository<User, Long> {
+
+    @Query("SELECT u FROM User u WHERE (COALESCE(:firstName, '') = '' OR LOWER(u.firstName) LIKE LOWER(CONCAT('%', :firstName, '%'))) AND (COALESCE(:lastName,  '') = '' OR LOWER(u.lastName)  LIKE LOWER(CONCAT('%', :lastName,  '%'))) AND (:position IS NULL OR u.position = :position)")
+    List<User> search(
+        @Param("firstName") String firstName,
+        @Param("lastName")  String lastName,
+        @Param("position") String position
+    );
 }

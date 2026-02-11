@@ -118,6 +118,7 @@
         <div class="placeholder">Compensation Management</div>
         <div class="placeholder">Reports</div>
         <div class="placeholder">Administration</div>
+        <div class="placeholder"><a href="/casestudy/search">Search</a></div>
 
         <!-- Placeholders only — links added in future stories -->
     </div>

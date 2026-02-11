@@ -5,7 +5,7 @@
 <body>
 
 <h2>Add User</h2>
-<form:form action="add" method="post" modelAttribute="userDTO">
+<form:form action="${pageContext.request.contextPath}/user/add" method="post" modelAttribute="userDTO">
     First Name: <form:input path="firstName"/>
     <form:errors path="firstName" cssClass="error"/>
     <br/>
@@ -20,6 +20,10 @@
     
     Date of Birth: <form:input path="birthDate" type="date"/>
     <form:errors path="birthDate" cssClass="error"/>
+    <br/>
+    
+    Position: <form:input path="position" type="text"/>
+    <form:errors path="position" cssClass="error"/>
     <br/>
 
     <button type="submit">Save</button>
