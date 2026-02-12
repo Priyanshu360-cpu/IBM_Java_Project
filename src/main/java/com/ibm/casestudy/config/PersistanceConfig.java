@@ -29,8 +29,8 @@ public class PersistanceConfig {
         ds.setDriverClassName("com.mysql.jdbc.Driver");
 //        ds.setUrl("jdbc:mysql://sql12.freesqldatabase.com:3306/sql12816200");
         ds.setUrl("jdbc:mysql://localhost:3306/ibmdb");
-        ds.setUsername("vasavi");
-        ds.setPassword("Pullurivasavi@20");
+        ds.setUsername("tarun");
+        ds.setPassword("Tarun1234");
         return ds;
     }
 
