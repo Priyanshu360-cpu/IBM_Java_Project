@@ -1,46 +1,156 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
+<!DOCTYPE html>
 <html>
+<head>
+    <meta charset="UTF-8">
+    <title>Compensation Management</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .card {
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
 <body>
 
-<h2>Compensation</h2>
+<div class="container mt-5">
 
+    <!-- Page Header -->
+    <div class="text-center mb-4">
+        <h2>Compensation Management</h2>
+        <p class="text-muted">Employee ID: ${employee.uid}</p>
+    </div>
 
-<form method="post" action="/compensation/add">
+    <div class="row">
 
-    <input type="hidden" name="uid" value="${employee.uid}" />
+        <!-- Compensation Form -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    Add Compensation
+                </div>
 
-    Type:
-    <select name="type">
-        <option value="SALARY">Salary</option>
-        <option value="BONUS">Bonus</option>
-        <option value="COMMISSION">Commission</option>
-        <option value="ALLOWANCE">Allowance</option>
-        <option value="ADJUSTMENT">Adjustment</option>
-    </select><br/>
+                <div class="card-body">
 
-    Amount:
-    <input type="number" step="0.01" name="amount" /><br/>
+                    <form method="post" action="/compensation/add">
 
-    Description:
-    <input type="text" name="description" /><br/>
+                        <!-- Hidden Employee ID -->
+                        <input type="hidden" name="uid" value="${employee.uid}" />
 
-    Month:
-    <input type="month" name="payMonth" /><br/>
+                        <!-- Type -->
+                        <div class="mb-3">
+                            <label class="form-label">Type</label>
+                            <select name="type" class="form-select" required>
+                                <option value="SALARY">Salary</option>
+                                <option value="BONUS">Bonus</option>
+                                <option value="COMMISSION">Commission</option>
+                                <option value="ALLOWANCE">Allowance</option>
+                                <option value="ADJUSTMENT">Adjustment</option>
+                            </select>
+                        </div>
 
-    <button type="submit">Add</button>
+                        <!-- Amount -->
+                        <div class="mb-3">
+                            <label class="form-label">Amount (&#8377;)</label>
+                            <input type="number"
+                                   step="0.01"
+                                   name="amount"
+                                   class="form-control"
+                                   required />
+                        </div>
 
-</form>
-<ul>
-    <c:forEach items="${compensation}" var="u">
-        <li>${u.date} - ${u.uid} - ${u.description} - ${ u.type }</li>
-    </c:forEach>
-</ul>
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <input type="text"
+                                   name="description"
+                                   class="form-control" />
+                        </div>
 
-<style>
-    .error { color:red; }
-</style>
+                        <!-- Pay Month -->
+                        <div class="mb-3">
+                            <label class="form-label">Pay Month</label>
+                            <input type="month"
+                                   name="payMonth"
+                                   class="form-control"
+                                   required />
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            <i class="fa fa-plus"></i> Add Compensation
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Compensation Table -->
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    Compensation History
+                </div>
+
+                <div class="card-body table-responsive">
+
+                    <table class="table table-hover table-bordered align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Date</th>
+                                <th>Employee ID</th>
+                                <th>Description</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <c:forEach items="${compensation}" var="u">
+                                <tr>
+                                    <td>${u.date}</td>
+                                    <td>${u.uid}</td>
+                                    <td>${u.description}</td>
+                                    <td>
+                                        <span class="badge bg-info text-dark">
+                                            ${u.type}
+                                        </span>
+                                    </td>
+                                </tr>
+                            </c:forEach>
+
+                            <c:if test="${empty compensation}">
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">
+                                        No compensation records found.
+                                    </td>
+                                </tr>
+                            </c:if>
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
 
 </body>
 </html>

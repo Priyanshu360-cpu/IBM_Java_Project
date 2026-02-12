@@ -28,9 +28,9 @@ public class PersistanceConfig {
         DriverManagerDataSource ds = new DriverManagerDataSource();
         ds.setDriverClassName("com.mysql.jdbc.Driver");
 //        ds.setUrl("jdbc:mysql://sql12.freesqldatabase.com:3306/sql12816200");
-        ds.setUrl("jdbc:mysql://localhost:3306/Dell");
-        ds.setUsername("priyanshu");
-        ds.setPassword("pass123");
+        ds.setUrl("jdbc:mysql://localhost:3306/ibmdb");
+        ds.setUsername("tarun");
+        ds.setPassword("Tarun1234");
         return ds;
     }
 
