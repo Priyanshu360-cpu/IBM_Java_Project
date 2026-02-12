@@ -21,7 +21,7 @@
 <h2>Search Users</h2>
 
 <div class="search-box">
-    <form method="get" action="${pageContext.request.contextPath}/user/search">
+    <form method="get" action="${pageContext.request.contextPath}/search">
         <label>First Name:</label>
         <input type="text" name="firstName" value="${firstName}"/>
         <br/>
