@@ -30,6 +30,7 @@
             font-size: 14px;
             opacity: 0.9;
         }
+   
 
         /* Layout */
         .container {

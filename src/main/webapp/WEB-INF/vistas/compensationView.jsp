@@ -5,6 +5,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+</head>
     <meta charset="UTF-8">
     <title>Compensation Management</title>
 

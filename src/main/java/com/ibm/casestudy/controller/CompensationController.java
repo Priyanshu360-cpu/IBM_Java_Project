@@ -31,6 +31,8 @@ public class CompensationController {
 		return "compensationView";
 
 	}
+	
+	@GetMapping("/Employement ")
 
 	@PostMapping("/compensation/add")
 	public String addCompensation(@Valid @ModelAttribute("CompensationDTO") CompensationDTO compensationDTO, BindingResult result, Model model) {
