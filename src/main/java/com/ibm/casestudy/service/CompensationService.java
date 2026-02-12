@@ -20,12 +20,10 @@ public class CompensationService {
 
     public void addUser(CompensationDTO dto) {
         Compensation compensation = new Compensation();
-        
         compensation.setAmount(dto.getAmount());
         compensation.setType(dto.getType());
         compensation.setDescription(dto.getDescription());
         compensation.setDate(dto.getDate());
-        compensation.setUid(dto.getUid());
         
         repo.save(compensation);
     }
