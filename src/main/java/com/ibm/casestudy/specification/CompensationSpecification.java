@@ -8,55 +8,70 @@ import java.time.YearMonth;
 
 public class CompensationSpecification {
 
-    public static Specification<Compensation> filter(
-            Long userId,
-            YearMonth date,
-            Double minAmount,
-            Double maxAmount,
-            String description,
-            String type
-    ) {
+	public static Specification<Compensation> filter(
+	        Long userId,
+	        YearMonth singleDate,
+	        YearMonth startDate,
+	        YearMonth endDate,
+	        Double minAmount,
+	        Double maxAmount,
+	        String description,
+	        String type
+	) {
 
-        return (Root<Compensation> root, CriteriaQuery<?> query, CriteriaBuilder cb) -> {
-            if (Compensation.class.equals(query.getResultType())) {
-                root.fetch("user", JoinType.LEFT);
-                query.distinct(true);
-            }
+	    return (Root<Compensation> root,
+	            CriteriaQuery<?> query,
+	            CriteriaBuilder cb) -> {
 
-            Predicate predicate = cb.conjunction();
+	        if (Compensation.class.equals(query.getResultType())) {
+	            root.fetch("user", JoinType.LEFT);
+	            query.distinct(true);
+	        }
 
-            if (userId != null) {
-                predicate = cb.and(predicate,
-                        cb.equal(root.get("user").get("id"), userId));
-            }
+	        Predicate predicate = cb.conjunction();
 
-            if (date != null) {
-                predicate = cb.and(predicate,
-                        cb.equal(root.get("date"), date));
-            }
+	        if (userId != null) {
+	            predicate = cb.and(predicate,
+	                    cb.equal(root.get("user").get("id"), userId));
+	        }
 
-            if (minAmount != null) {
-                predicate = cb.and(predicate,
-                        cb.greaterThanOrEqualTo(root.get("amount"), minAmount));
-            }
+	        // ✅ Single Month
+	        if (singleDate != null) {
+	            predicate = cb.and(predicate,
+	                    cb.equal(root.get("date"), singleDate));
+	        }
 
-            if (maxAmount != null) {
-                predicate = cb.and(predicate,
-                        cb.lessThanOrEqualTo(root.get("amount"), maxAmount));
-            }
+	        // ✅ Month Range
+	        if (startDate != null && endDate != null) {
+	            predicate = cb.and(predicate,
+	                    cb.between(root.get("date"),
+	                            startDate,
+	                            endDate));
+	        }
 
-            if (description != null && !description.isEmpty()) {
-                predicate = cb.and(predicate,
-                        cb.like(cb.lower(root.get("description")),
-                                "%" + description.toLowerCase() + "%"));
-            }
+	        if (minAmount != null) {
+	            predicate = cb.and(predicate,
+	                    cb.greaterThanOrEqualTo(root.get("amount"), minAmount));
+	        }
 
-            if (type != null && !type.isEmpty()) {
-                predicate = cb.and(predicate,
-                        cb.equal(root.get("type"), type));
-            }
+	        if (maxAmount != null) {
+	            predicate = cb.and(predicate,
+	                    cb.lessThanOrEqualTo(root.get("amount"), maxAmount));
+	        }
 
-            return predicate;
-        };
+	        if (description != null && !description.isEmpty()) {
+	            predicate = cb.and(predicate,
+	                    cb.like(cb.lower(root.get("description")),
+	                            "%" + description.toLowerCase() + "%"));
+	        }
+
+	        if (type != null && !type.isEmpty()) {
+	            predicate = cb.and(predicate,
+	                    cb.equal(root.get("type"), type));
+	        }
+
+	        return predicate;
+	    };
+	
     }
 }

@@ -1,31 +1,27 @@
 package com.ibm.casestudy.controller;
 
+import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.Collections;
 import java.util.List;
-
-import javax.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ibm.casestudy.dto.CompensationDTO;
-import com.ibm.casestudy.dto.CompensationSearchDTO;
-import com.ibm.casestudy.dto.UserDTO;
+import com.ibm.casestudy.dto.MonthlyCompensationDTO;
 import com.ibm.casestudy.model.Compensation;
 import com.ibm.casestudy.repository.CompensationRepository;
 import com.ibm.casestudy.repository.UserRepository;
 import com.ibm.casestudy.service.CompensationService;
-import com.ibm.casestudy.specification.CompensationSpecification;
 
 @Controller
 
@@ -57,47 +53,60 @@ public class CompensationController {
 	    service.addCompensation(dto);
 	    return "redirect:/compensation?id=" + dto.getUserId();
 	}
-    @GetMapping("/searchcompensation")
-    public String searchCompensations(
-            @RequestParam(required = false) Long userId,
-            @RequestParam(required = false) String date,
-            @RequestParam(required = false) Double minAmount,
-            @RequestParam(required = false) Double maxAmount,
-            @RequestParam(required = false) String description,
-            @RequestParam(required = false) String type,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "date") String sortBy,
-            @RequestParam(defaultValue = "desc") String direction,
-            Model model
-    ) {
+	@GetMapping("/searchcompensation")
+	public String searchCompensations(
+	        @RequestParam(required = false) Long userId,
+	        @RequestParam(required = false) String date,
+	        @RequestParam(required = false) String fromDate,
+	        @RequestParam(required = false) String toDate,
+	        @PageableDefault(size = 5) Pageable pageable,
+	        Model model
+	) {
 
-        YearMonth parsedDate = null;
-        if (date != null && !date.isEmpty()) {
-            parsedDate = YearMonth.parse(date);
-        }
+	    YearMonth start = null;
+	    YearMonth end = null;
 
-        Sort sort = direction.equalsIgnoreCase("asc")
-                ? Sort.by(sortBy).ascending()
-                : Sort.by(sortBy).descending();
+	    if (date != null && !date.isEmpty()) {
+	        start = YearMonth.parse(date);
+	        end = start;
+	    }
 
-        Pageable pageable = PageRequest.of(page, 10, sort);
+	    if (fromDate != null && !fromDate.isEmpty() &&
+	        toDate != null && !toDate.isEmpty()) {
 
-        Page<Compensation> compensationPage =
-                compensationRepository.findAll(
-                        CompensationSpecification.filter(
-                                userId, parsedDate, minAmount,
-                                maxAmount, description, type
-                        ),
-                        pageable
-                );
+	        start = YearMonth.parse(fromDate);
+	        end = YearMonth.parse(toDate);
+	    }
 
-        model.addAttribute("compensations", compensationPage.getContent());
-        model.addAttribute("users", userRepository.findAll());
-        model.addAttribute("currentPage", page);
-        model.addAttribute("totalPages", compensationPage.getTotalPages());
+	    Page<MonthlyCompensationDTO> page =
+	            compensationRepository.findMonthlySummary(
+	                    userId, start, end, pageable);
 
-        return "searchCompensation";
-    }
+	    model.addAttribute("summaryPage", page);
+	    model.addAttribute("summaryList", page.getContent());
+	    model.addAttribute("users", userRepository.findAll());
+
+	    return "searchCompensation";
+	}
+	@GetMapping("/details")
+	public String getCompensationDetails(
+	        @RequestParam Long userId,
+	        @RequestParam String month, 
+	        Model model) {
+
+	    if (userId == null || month == null || month.isEmpty()) {
+	        model.addAttribute("compensations", Collections.emptyList());
+	        return "compensationDetails :: detailTable";
+	    }
+
+	    YearMonth yearMonth = YearMonth.parse(month);
+	    List<Compensation> compensations = service.findByUserAndMonth(userId, yearMonth);
+
+	    model.addAttribute("compensations", compensations);
+	    return "compensationDetails :: detailTable"; 
+	}
+
+
 
 }
 

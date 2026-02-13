@@ -11,6 +11,9 @@ import com.ibm.casestudy.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -46,5 +49,18 @@ public class CompensationService {
     
     public List<Compensation> getCompensationByUserId(Long userId) {
         return repo.findByUserId(userId);
+    }
+
+
+
+    public List<Compensation> findByUserAndMonth(Long userId, YearMonth month) {
+        if (userId == null || month == null) {
+            return Collections.emptyList();
+        }
+
+        LocalDate start = month.atDay(1);
+        LocalDate end = month.atEndOfMonth();
+
+        return repo.findByUserAndMonth(userId, start, end);
     }
 }

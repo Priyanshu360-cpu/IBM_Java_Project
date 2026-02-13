@@ -107,47 +107,17 @@
                 <div class="card-header bg-secondary text-white">
                     Compensation History
                 </div>
+               <div id="compensationContainer"></div>
 
-                <div class="card-body table-responsive">
+<script>
+fetch('${pageContext.request.contextPath}/searchcompensation?userId=${userId}')
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("compensationContainer").innerHTML = data;
+    });
+</script>
 
-                    <table class="table table-hover table-bordered align-middle">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>Date</th>
-                                <th>User ID</th>
-                                <th>Description</th>
-                                <th>Type</th>
-                                <th>Amount</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <c:forEach items="${compensation}" var="c">
-                                <tr>
-                                    <td>${c.date}</td>
-                                    <td>${c.user.id}</td>
-                                    <td>${c.description}</td>
-                                    <td>
-                                        <span class="badge bg-info text-dark">
-                                            ${c.type}
-                                        </span>
-                                    </td>
-                                    <td>₹ ${c.amount}</td>
-                                </tr>
-                            </c:forEach>
-
-                            <c:if test="${empty compensation}">
-                                <tr>
-                                    <td colspan="5" class="text-center text-muted">
-                                        No compensation records found.
-                                    </td>
-                                </tr>
-                            </c:if>
-                        </tbody>
-
-                    </table>
-
-                </div>
+                
             </div>
         </div>
 
