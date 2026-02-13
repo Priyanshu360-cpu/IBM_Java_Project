@@ -6,10 +6,10 @@
 <head>
     <title>Search Compensation</title>
 
-    <!-- Bootstrap 5 -->
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Font Awesome -->
+    
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
 
     <style>
@@ -43,13 +43,10 @@
         </div>
 
         <div class="card-body">
-
-            <form method="get"
-                  action="${pageContext.request.contextPath}/compensation/search">
+            <form method="get" action="${pageContext.request.contextPath}/searchcompensation">
 
                 <div class="row g-3">
 
-                    <!-- User -->
                     <div class="col-md-3">
                         <label class="form-label">Employee</label>
                         <select name="userId" class="form-select">
@@ -62,31 +59,26 @@
                         </select>
                     </div>
 
-                    <!-- Date -->
                     <div class="col-md-3">
                         <label class="form-label">Month</label>
                         <input type="month" name="date" class="form-control"/>
                     </div>
 
-                    <!-- Min Amount -->
                     <div class="col-md-3">
                         <label class="form-label">Min Amount</label>
                         <input type="number" step="0.01" name="minAmount" class="form-control"/>
                     </div>
 
-                    <!-- Max Amount -->
                     <div class="col-md-3">
                         <label class="form-label">Max Amount</label>
                         <input type="number" step="0.01" name="maxAmount" class="form-control"/>
                     </div>
 
-                    <!-- Description -->
                     <div class="col-md-4">
                         <label class="form-label">Description</label>
                         <input type="text" name="description" class="form-control"/>
                     </div>
 
-                    <!-- Type -->
                     <div class="col-md-2">
                         <label class="form-label">Type</label>
                         <select name="type" class="form-select">
@@ -99,7 +91,6 @@
                         </select>
                     </div>
 
-                    <!-- Sort By -->
                     <div class="col-md-3">
                         <label class="form-label">Sort By</label>
                         <select name="sortBy" class="form-select">
@@ -108,7 +99,6 @@
                         </select>
                     </div>
 
-                    <!-- Direction -->
                     <div class="col-md-3">
                         <label class="form-label">Direction</label>
                         <select name="direction" class="form-select">
@@ -123,83 +113,149 @@
                     <button type="submit" class="btn btn-primary">
                         <i class="fa fa-search"></i> Search
                     </button>
-                    <a href="${pageContext.request.contextPath}/compensation/search"
+                    <a href="${pageContext.request.contextPath}/searchcompensation"
                        class="btn btn-secondary">
                         <i class="fa fa-eraser"></i> Clear
                     </a>
                 </div>
 
             </form>
-
         </div>
     </div>
 
-    <!-- RESULTS TABLE -->
+    
     <div class="card shadow-sm">
         <div class="card-header bg-secondary text-white">
             <i class="fa fa-table"></i> Search Results
         </div>
 
         <div class="card-body table-responsive">
-
             <table class="table table-hover table-bordered align-middle">
                 <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Employee</th>
-                        <th>Amount ( Rs )</th>
-                        <th>Type</th>
-                        <th>Date</th>
-                        <th>Description</th>
-                    </tr>
+                <tr>
+                    <th>ID</th>
+                    <th>Employee</th>
+                    <th>Amount (Rs)</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                </tr>
                 </thead>
 
                 <tbody>
-                    <c:forEach var="comp" items="${compensations}">
-                        <tr>
-                            <td>${comp.compensationId}</td>
-                            <td>${comp.user.firstName} ${comp.user.lastName}</td>
-                            <td>Rs ${comp.amount}</td>
-                            <td>
-                                <span class="badge bg-info text-dark">
-                                    ${comp.type}
-                                </span>
-                            </td>
-                            <td>${comp.date}</td>
-                            <td>${comp.description}</td>
-                        </tr>
-                    </c:forEach>
+                <c:forEach var="comp" items="${compensations}">
+                    <tr>
+                        <td>${comp.compensationId}</td>
 
-                    <c:if test="${empty compensations}">
-                        <tr>
-                            <td colspan="6" class="text-center text-muted">
-                                No compensation records found.
-                            </td>
-                        </tr>
-                    </c:if>
+                        <td>
+                            <button type="button"
+                                    class="btn btn-link text-decoration-none fw-bold p-0"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#employeeModal${comp.compensationId}">
+                                ${comp.user.firstName} ${comp.user.lastName}
+                            </button>
+                        </td>
+
+                        <td>Rs ${comp.amount}</td>
+
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                ${comp.type}
+                            </span>
+                        </td>
+
+                        <td>${comp.date}</td>
+                        <td>${comp.description}</td>
+                    </tr>
+                </c:forEach>
+
+                <c:if test="${empty compensations}">
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">
+                            No compensation records found.
+                        </td>
+                    </tr>
+                </c:if>
+
                 </tbody>
             </table>
-
         </div>
     </div>
 
-    <!-- PAGINATION -->
-    <nav class="mt-4">
-        <ul class="pagination justify-content-center">
-
-            <c:forEach begin="0" end="${totalPages - 1}" var="i">
-                <li class="page-item ${i == currentPage ? 'active' : ''}">
-                    <a class="page-link"
-                       href="?page=${i}">
-                        ${i + 1}
-                    </a>
-                </li>
-            </c:forEach>
-
-        </ul>
-    </nav>
-
 </div>
+
+<!-- ================= MODALS ================= -->
+<c:forEach var="comp" items="${compensations}">
+    <div class="modal fade"
+         id="employeeModal${comp.compensationId}"
+         tabindex="-1"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content shadow">
+
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title">
+                        Employee & Compensation Details
+                    </h5>
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+
+                        <!-- Employee Info -->
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm p-3 mb-3">
+                                <h6 class="fw-bold text-primary mb-3">
+                                    <i class="fa fa-user"></i> Employee Information
+                                </h6>
+
+                                <p><strong>ID:</strong> ${comp.user.id}</p>
+                                <p><strong>Name:</strong> ${comp.user.firstName} ${comp.user.lastName}</p>
+                                <p><strong>Position:</strong> ${comp.user.position}</p>
+                            </div>
+                        </div>
+
+                        <!-- Compensation Info -->
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm p-3 mb-3">
+                                <h6 class="fw-bold text-success mb-3">
+                                    <i class="fa fa-money-bill"></i> Compensation Information
+                                </h6>
+
+                                <p><strong>Compensation ID:</strong> ${comp.compensationId}</p>
+                                <p><strong>Amount:</strong> Rs ${comp.amount}</p>
+                                <p><strong>Type:</strong>
+                                    <span class="badge bg-info text-dark">
+                                        ${comp.type}
+                                    </span>
+                                </p>
+                                <p><strong>Date:</strong> ${comp.date}</p>
+                                <p><strong>Description:</strong> ${comp.description}</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</c:forEach>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
