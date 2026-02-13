@@ -30,6 +30,7 @@
             font-size: 14px;
             opacity: 0.9;
         }
+   
 
         /* Layout */
         .container {
@@ -114,11 +115,11 @@
     <div class="functions">
         <h2>Functions</h2>
 
-        <div class="placeholder"><a href="/casestudy/user">Employee Management</a></div>
-        <div class="placeholder">Compensation Management</div>
+        <div class="placeholder"><a href="/casestudy/user">Add Employee</a></div>
+        <div class="placeholder"><a href="/casestudy/search">Search Employee</a></div>  
+        <div class="placeholder"><a href="/casestudy/searchcompensation">Compensation Management</a></div>
         <div class="placeholder">Reports</div>
         <div class="placeholder">Administration</div>
-        <div class="placeholder"><a href="/casestudy/search">Search</a></div>
 
         <!-- Placeholders only — links added in future stories -->
     </div>

@@ -2,6 +2,7 @@ package com.ibm.casestudy.service;
 
 
 import com.ibm.casestudy.dto.CompensationDTO;
+import com.ibm.casestudy.dto.CompensationSearchDTO;
 import com.ibm.casestudy.dto.UserDTO;
 import com.ibm.casestudy.model.Compensation;
 import com.ibm.casestudy.model.User;
@@ -18,17 +19,32 @@ public class CompensationService {
     @Autowired
     private CompensationRepository repo;
 
-    public void addUser(CompensationDTO dto) {
+    
+    @Autowired
+    private UserRepository userRepository;
+
+    public void addCompensation(CompensationDTO dto) {
+
+        User user = userRepository.findById(dto.getUserId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
         Compensation compensation = new Compensation();
         compensation.setAmount(dto.getAmount());
         compensation.setType(dto.getType());
         compensation.setDescription(dto.getDescription());
         compensation.setDate(dto.getDate());
-        
+        compensation.setUser(user);   
+
         repo.save(compensation);
-    }
+    };
+    
+    
 
     public List<Compensation> getAllCompensation() {
         return repo.findAll();
+    }
+    
+    public List<Compensation> getCompensationByUserId(Long userId) {
+        return repo.findByUserId(userId);
     }
 }

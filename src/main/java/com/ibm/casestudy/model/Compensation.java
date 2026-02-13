@@ -20,7 +20,7 @@ public class Compensation {
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false) 
     private Type type;
 
     @Column(nullable = false)
