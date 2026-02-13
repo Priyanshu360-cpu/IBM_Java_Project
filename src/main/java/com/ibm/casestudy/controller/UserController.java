@@ -10,8 +10,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ibm.casestudy.dto.SearchDto;
@@ -50,15 +50,14 @@ public class UserController {
 		return "userform";
 	}
 
+	
+
 	@GetMapping("/search")
-	public String search(
-@RequestParam(value = "firstName", required = false) String firstName,
-            @RequestParam(value = "lastName",  required = false) String lastName,
-            @RequestParam(value = "position",  required = false) String position,
-            Model model
-) {
+	public String search(@RequestParam(value = "firstName", required = false) String firstName,
+			@RequestParam(value = "lastName", required = false) String lastName,
+			@RequestParam(value = "position", required = false) String position, Model model) {
 		// Normalize empty strings (optional but helps avoid strict equals on empty)
-		
+
 		SearchDto searchDto = new SearchDto(firstName, lastName, position);
 		normalize(searchDto);
 
@@ -84,8 +83,31 @@ public class UserController {
 		return service.searchEmployee(searchDto);
 	}
 
-	@PutMapping("/edit")
-	public void editEmployee(@ModelAttribute User user) {
-		service.editUser(user);
-	}
+
+    // Populate form for editing existing user
+    @GetMapping("/edit/{id}")
+    public String editUser(@PathVariable Long id, Model model) {
+        UserDTO userDTO = service.getUserById(id); // DTO for form
+        model.addAttribute("userDTO", userDTO);
+        model.addAttribute("users", service.getAllUsers()); // list still visible
+        return "userform";
+    }
+
+    // Add or Update user (single URL)
+    @PostMapping("/saveOrUpdate")
+    public String saveOrUpdate(@Valid @ModelAttribute("userDTO") UserDTO userDTO,
+                               BindingResult result, Model model) {
+        if(result.hasErrors()) {
+            model.addAttribute("users", service.getAllUsers());
+            return "userform"; // show errors
+        }
+
+        if(userDTO.getId() == null) {
+            service.addUser(userDTO); // new user
+        } else {
+            service.updateUser(userDTO); // existing user
+        }
+
+        return "redirect:/user/list";
+    }
 }

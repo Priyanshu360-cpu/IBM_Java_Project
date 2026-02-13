@@ -108,6 +108,8 @@
                     </thead>
 
                     <tbody>
+                    
+                    
                         <c:forEach items="${users}" var="u">
                             <tr onclick="window.location='${pageContext.request.contextPath}/casestudy/search?id=${user.id}'">
                                 <td>${u.firstName}</td>

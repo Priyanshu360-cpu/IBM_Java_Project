@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.ibm.casestudy.dto.CompensationDTO;
-import com.ibm.casestudy.dto.UserDTO;
 import com.ibm.casestudy.model.Compensation;
 import com.ibm.casestudy.service.CompensationService;
 
@@ -30,9 +29,7 @@ public class CompensationController {
 		model.addAttribute("compensationDTO", new CompensationDTO());
 		return "compensationView";
 
-	}
-	
-	
+	}	
 	@GetMapping("/Employement ") 
 
 	@PostMapping("/compensation/add")
