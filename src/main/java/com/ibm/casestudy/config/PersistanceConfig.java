@@ -28,6 +28,7 @@ public class PersistanceConfig {
         DriverManagerDataSource ds = new DriverManagerDataSource();
         ds.setDriverClassName("com.mysql.jdbc.Driver");
 //        ds.setUrl("jdbc:mysql://sql12.freesqldatabase.com:3306/sql12816200");
+
         ds.setUrl("jdbc:mysql://localhost:3306/ibmdb");
         ds.setUsername("vasavi");
         ds.setPassword("Pullurivasavi@20");
@@ -36,19 +37,19 @@ public class PersistanceConfig {
 
     @Bean
     public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
-        LocalContainerEntityManagerFactoryBean emf =
-                new LocalContainerEntityManagerFactoryBean();
+        LocalContainerEntityManagerFactoryBean emf = new LocalContainerEntityManagerFactoryBean();
         emf.setDataSource(dataSource());
         emf.setPackagesToScan("com.ibm.casestudy.model");
-
+        
         HibernateJpaVendorAdapter vendorAdapter =
                 new HibernateJpaVendorAdapter();
         vendorAdapter.setShowSql(true);
         vendorAdapter.setGenerateDdl(true);
-
+        
         emf.setJpaVendorAdapter(vendorAdapter);
-
+        
         Properties jpaProps = new Properties();
+        
         jpaProps.put("hibernate.dialect",
                 "org.hibernate.dialect.MySQL5Dialect");
         jpaProps.put("hibernate.hbm2ddl.auto", "update");

@@ -4,65 +4,143 @@
 <head>
     <meta charset="UTF-8">
     <title>User Search</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; }
-        .search-box { background: #f2f6fa; padding: 15px; border-radius: 6px; width: 420px; margin-bottom: 25px; }
-        label { display: inline-block; width: 110px; font-weight: bold; }
-        input[type=text] { padding: 6px; width: 230px; margin-bottom: 10px; }
-        button { padding: 8px 16px; background: #0058a3; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
-        button:hover { background: #003d73; }
-        table { width: 90%; border-collapse: collapse; margin-top: 10px; }
-        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
-        th { background-color: #e4eef5; }
+        body {
+            background-color: #f4f6f9;
+        }
+        .card {
+            border-radius: 12px;
+        }
     </style>
 </head>
+
 <body>
 
-<h2>Search Users</h2>
+<div class="container mt-5">
 
-<div class="search-box">
-    <form method="get" action="${pageContext.request.contextPath}/search">
-        <label>First Name:</label>
-        <input type="text" name="firstName" value="${firstName}"/>
-        <br/>
+    <!-- Page Title -->
+    <div class="text-center mb-4">
+        <h2><i class="fa fa-search"></i> User Search</h2>
+        <p class="text-muted">Search employees by name or position</p>
+    </div>
 
-        <label>Last Name:</label>
-        <input type="text" name="lastName" value="${lastName}"/>
-        <br/>
+    <!-- Search Card -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
 
-        <label>Position:</label>
-        <input type="text" name="position" value="${position}"/>
-        <br/>
+            <form method="get"
+                  action="${pageContext.request.contextPath}/search">
 
-        <button type="submit">Search</button>
-    </form>
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="form-label">First Name</label>
+                        <input type="text"
+                               name="firstName"
+                               value="${firstName}"
+                               class="form-control"
+                               placeholder="Enter first name">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Last Name</label>
+                        <input type="text"
+                               name="lastName"
+                               value="${lastName}"
+                               class="form-control"
+                               placeholder="Enter last name">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Position</label>
+                        <input type="text"
+                               name="position"
+                               value="${position}"
+                               class="form-control"
+                               placeholder="Enter position">
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit"
+                            class="btn btn-primary px-4">
+                        <i class="fa fa-search"></i> Search
+                    </button>
+
+                    <a href="${pageContext.request.contextPath}/search"
+                       class="btn btn-secondary px-4">
+                        <i class="fa fa-refresh"></i> Reset
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <c:if test="${not empty users}">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <i class="fa fa-users"></i> Search Results
+            </div>
+
+            <div class="card-body table-responsive">
+
+                <table class="table table-hover table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>First</th>
+                            <th>Middle</th>
+                            <th>Last</th>
+                            <th>Position</th>
+                            <th>Birth Date</th>
+                            <th> Compensation </th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <c:forEach items="${users}" var="u">
+                            <tr>
+                                <td>${u.firstName}</td>
+                                <td>${u.middleName}</td>
+                                <td>${u.lastName}</td>
+                                <td>
+                                    <span class="badge bg-info text-dark">
+                                        ${u.position}
+                                    </span>
+                                </td>
+                                <td>${u.birthDate}</td>
+<td>
+    <a href="/casestudy/compensation?id=${u.id}">
+        View
+    </a>
+</td>                            </tr>
+                        </c:forEach>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </c:if>
+
+    <!-- No Results -->
+    <c:if test="${empty users and (not empty firstName or not empty lastName or not empty position)}">
+        <div class="alert alert-warning text-center mt-3">
+            <i class="fa fa-exclamation-circle"></i>
+            No users found matching your criteria.
+        </div>
+    </c:if>
+
 </div>
-
-<c:if test="${not empty users}">
-    <h3>Results</h3>
-    <table>
-        <thead>
-        <tr>
-            <th>First</th>
-            <th>Middle</th>
-            <th>Last</th>
-            <th>Position</th>
-            <th>Birth Date</th>
-        </tr>
-        </thead>
-        <tbody>
-        <c:forEach items="${users}" var="u">
-            <tr>
-                <td>${u.firstName}</td>
-                <td>${u.middleName}</td>
-                <td>${u.lastName}</td>
-                <td>${u.position}</td>
-                <td>${u.birthDate}</td>
-            </tr>
-        </c:forEach>
-        </tbody>
-    </table>
-</c:if>
 
 </body>
 </html>
