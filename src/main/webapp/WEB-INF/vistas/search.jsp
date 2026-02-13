@@ -103,6 +103,7 @@
                             <th>Last</th>
                             <th>Position</th>
                             <th>Birth Date</th>
+                            <th> Compensation </th>
                         </tr>
                     </thead>
 
@@ -118,7 +119,11 @@
                                     </span>
                                 </td>
                                 <td>${u.birthDate}</td>
-                            </tr>
+<td>
+    <a href="/casestudy/compensation?id=${u.id}">
+        View
+    </a>
+</td>                            </tr>
                         </c:forEach>
                     </tbody>
                 </table>

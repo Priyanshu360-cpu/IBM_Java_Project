@@ -5,7 +5,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-</head>
     <meta charset="UTF-8">
     <title>Compensation Management</title>
 
@@ -19,7 +18,6 @@
         body {
             background-color: #f4f6f9;
         }
-
         .card {
             border-radius: 15px;
         }
@@ -33,7 +31,7 @@
     <!-- Page Header -->
     <div class="text-center mb-4">
         <h2>Compensation Management</h2>
-        <p class="text-muted">Employee ID: ${employee.uid}</p>
+        <p class="text-muted">Employee ID: ${userId}</p>
     </div>
 
     <div class="row">
@@ -47,10 +45,11 @@
 
                 <div class="card-body">
 
-                    <form method="post" action="/compensation/add">
+                    <form method="post"
+                          action="${pageContext.request.contextPath}/compensation/add">
 
-                        <!-- Hidden Employee ID -->
-                        <input type="hidden" name="uid" value="${employee.uid}" />
+                        <!-- Hidden User ID -->
+                        <input type="hidden" name="userId" value="${userId}" />
 
                         <!-- Type -->
                         <div class="mb-3">
@@ -66,7 +65,7 @@
 
                         <!-- Amount -->
                         <div class="mb-3">
-                            <label class="form-label">Amount (&#8377;)</label>
+                            <label class="form-label">Amount (₹)</label>
                             <input type="number"
                                    step="0.01"
                                    name="amount"
@@ -86,7 +85,7 @@
                         <div class="mb-3">
                             <label class="form-label">Pay Month</label>
                             <input type="month"
-                                   name="payMonth"
+                                   name="date"
                                    class="form-control"
                                    required />
                         </div>
@@ -115,29 +114,31 @@
                         <thead class="table-dark">
                             <tr>
                                 <th>Date</th>
-                                <th>Employee ID</th>
+                                <th>User ID</th>
                                 <th>Description</th>
                                 <th>Type</th>
+                                <th>Amount</th>
                             </tr>
                         </thead>
 
                         <tbody>
-                            <c:forEach items="${compensation}" var="u">
+                            <c:forEach items="${compensation}" var="c">
                                 <tr>
-                                    <td>${u.date}</td>
-                                    <td>${u.uid}</td>
-                                    <td>${u.description}</td>
+                                    <td>${c.date}</td>
+                                    <td>${c.user.id}</td>
+                                    <td>${c.description}</td>
                                     <td>
                                         <span class="badge bg-info text-dark">
-                                            ${u.type}
+                                            ${c.type}
                                         </span>
                                     </td>
+                                    <td>₹ ${c.amount}</td>
                                 </tr>
                             </c:forEach>
 
                             <c:if test="${empty compensation}">
                                 <tr>
-                                    <td colspan="4" class="text-center text-muted">
+                                    <td colspan="5" class="text-center text-muted">
                                         No compensation records found.
                                     </td>
                                 </tr>
