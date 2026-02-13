@@ -32,6 +32,7 @@ public class PersistanceConfig {
         ds.setUrl("jdbc:mysql://localhost:3306/Dell");
         ds.setUsername("priyanshu");
         ds.setPassword("pass123");
+
         return ds;
     }
 
