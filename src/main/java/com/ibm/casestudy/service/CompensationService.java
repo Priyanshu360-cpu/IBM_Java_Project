@@ -2,11 +2,8 @@ package com.ibm.casestudy.service;
 
 
 import com.ibm.casestudy.dto.CompensationDTO;
-import com.ibm.casestudy.dto.UserDTO;
 import com.ibm.casestudy.model.Compensation;
-import com.ibm.casestudy.model.User;
 import com.ibm.casestudy.repository.CompensationRepository;
-import com.ibm.casestudy.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

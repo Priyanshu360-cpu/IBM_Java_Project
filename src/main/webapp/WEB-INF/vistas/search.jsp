@@ -37,7 +37,6 @@
 
             <form method="get"
                   action="${pageContext.request.contextPath}/search">
-
                 <div class="row g-3">
 
                     <div class="col-md-4">
@@ -84,7 +83,9 @@
             </form>
 
         </div>
+        
     </div>
+    
 
     <!-- Results Section -->
     <c:if test="${not empty users}">
@@ -97,7 +98,7 @@
 
                 <table class="table table-hover table-bordered align-middle">
                     <thead class="table-dark">
-                        <tr>
+                        <tr >
                             <th>First</th>
                             <th>Middle</th>
                             <th>Last</th>
@@ -108,10 +109,11 @@
 
                     <tbody>
                         <c:forEach items="${users}" var="u">
-                            <tr>
+                            <tr onclick="window.location='${pageContext.request.contextPath}/casestudy/search?id=${user.id}'">
                                 <td>${u.firstName}</td>
                                 <td>${u.middleName}</td>
                                 <td>${u.lastName}</td>
+                                
                                 <td>
                                     <span class="badge bg-info text-dark">
                                         ${u.position}
