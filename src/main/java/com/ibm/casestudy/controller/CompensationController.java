@@ -2,50 +2,91 @@ package com.ibm.casestudy.controller;
 
 import java.util.List;
 
-import javax.validation.Valid;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ibm.casestudy.dto.CompensationDTO;
-import com.ibm.casestudy.dto.CompensationSearchDTO;
-import com.ibm.casestudy.dto.UserDTO;
 import com.ibm.casestudy.model.Compensation;
 import com.ibm.casestudy.service.CompensationService;
 
 @Controller
-
 public class CompensationController {
-	@Autowired
-	private CompensationService service;
 
-	@GetMapping("/compensation")
-	public String show(@RequestParam("id") Long id, Model model) {
+    @Autowired
+    private CompensationService service;
 
-	    List<Compensation> list = service.getCompensationByUserId(id);
+    // ==============================
+    // SHOW COMPENSATION PAGE
+    // ==============================
+    @GetMapping("/compensation")
+    public String show(@RequestParam("id") Long id, Model model) {
 
-	    model.addAttribute("compensation", list);
-	    model.addAttribute("compensationDTO", new CompensationDTO());
-	    model.addAttribute("userId", id);   // rename for clarity
+        List<Compensation> list = service.getCompensationByUserId(id);
 
-	    return "compensationView";
-	}
+        model.addAttribute("compensation", list);
+        model.addAttribute("compensationDTO", new CompensationDTO());
+        model.addAttribute("userId", id);
 
-	
-	@PostMapping("/compensation/add")
-	public String addCompensation(
-	        @ModelAttribute("compensationDTO") CompensationDTO dto) {
+        return "compensationView";
+    }
 
-	    service.addCompensation(dto);
+    // ==============================
+    // ADD COMPENSATION
+    // ==============================
+    @PostMapping("/compensation/add")
+    public String addCompensation(
+            @ModelAttribute("compensationDTO") CompensationDTO dto) {
 
-	    // redirect back to same user's compensation page
-	    return "redirect:/compensation?id=" + dto.getUserId();
-	}
+        service.addCompensation(dto);
+
+        return "redirect:/compensation?id=" + dto.getUserId();
+    }
+
+    // ==============================
+    // EDIT COMPENSATION
+    // ==============================
+    @GetMapping("/compensation/edit/{id}")
+    public String editCompensation(@PathVariable Long id, Model model) {
+
+        Compensation comp = service.getById(id);
+
+        Long userId = comp.getUser().getId();
+
+        model.addAttribute("editComp", comp);
+        model.addAttribute("editMode", true);
+        model.addAttribute("userId", userId);
+        model.addAttribute("compensation",
+                service.getCompensationByUserId(userId));
+        model.addAttribute("compensationDTO", new CompensationDTO());
+
+        return "compensationView";
+    }
+
+    // ==============================
+    // UPDATE COMPENSATION
+    // ==============================
+    @PostMapping("/compensation/update")
+    public String updateCompensation(
+            @RequestParam("id") Long id,
+            @RequestParam("amount") Double amount,
+            @RequestParam("description") String description) {
+
+        Compensation comp = service.getById(id);
+
+        // As per Story 1.8:
+        // Only amount and description can be edited
+        comp.setAmount(amount);
+        comp.setDescription(description);
+
+        service.save(comp);
+
+        return "redirect:/compensation?id=" + comp.getUser().getId();
+    }
+
 }
-

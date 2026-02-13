@@ -36,7 +36,7 @@
 
     <div class="row">
 
-        <!-- Compensation Form -->
+        <!-- ADD COMPENSATION FORM -->
         <div class="col-md-4">
             <div class="card shadow-sm">
                 <div class="card-header bg-dark text-white">
@@ -48,7 +48,6 @@
                     <form method="post"
                           action="${pageContext.request.contextPath}/compensation/add">
 
-                        <!-- Hidden User ID -->
                         <input type="hidden" name="userId" value="${userId}" />
 
                         <!-- Type -->
@@ -101,7 +100,7 @@
             </div>
         </div>
 
-        <!-- Compensation Table -->
+        <!-- COMPENSATION TABLE -->
         <div class="col-md-8">
             <div class="card shadow-sm">
                 <div class="card-header bg-secondary text-white">
@@ -118,6 +117,7 @@
                                 <th>Description</th>
                                 <th>Type</th>
                                 <th>Amount</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
 
@@ -133,12 +133,18 @@
                                         </span>
                                     </td>
                                     <td>₹ ${c.amount}</td>
+                                    <td>
+                                        <a href="${pageContext.request.contextPath}/compensation/edit/${c.id}"
+                                           class="btn btn-sm btn-warning">
+                                            <i class="fa fa-edit"></i> Edit
+                                        </a>
+                                    </td>
                                 </tr>
                             </c:forEach>
 
                             <c:if test="${empty compensation}">
                                 <tr>
-                                    <td colspan="5" class="text-center text-muted">
+                                    <td colspan="6" class="text-center text-muted">
                                         No compensation records found.
                                     </td>
                                 </tr>
@@ -149,6 +155,77 @@
 
                 </div>
             </div>
+
+            <!-- EDIT FORM (Only shows when editMode = true) -->
+            <c:if test="${editMode}">
+                <div class="card mt-4 shadow-sm">
+                    <div class="card-header bg-warning text-dark">
+                        Edit Compensation
+                    </div>
+
+                    <div class="card-body">
+
+                        <form method="post"
+                              action="${pageContext.request.contextPath}/compensation/update">
+
+                            <input type="hidden" name="id" value="${editComp.id}" />
+                            <input type="hidden" name="userId" value="${userId}" />
+
+                            <!-- Type (Readonly) -->
+                            <div class="mb-3">
+                                <label class="form-label">Type</label>
+                                <input type="text"
+                                       class="form-control"
+                                       value="${editComp.type}"
+                                       readonly />
+                            </div>
+
+                            <!-- Date (Readonly) -->
+                            <div class="mb-3">
+                                <label class="form-label">Pay Month</label>
+                                <input type="text"
+                                       class="form-control"
+                                       value="${editComp.date}"
+                                       readonly />
+                            </div>
+
+                            <!-- Editable Amount -->
+                            <div class="mb-3">
+                                <label class="form-label">Amount (₹)</label>
+                                <input type="number"
+                                       step="0.01"
+                                       name="amount"
+                                       class="form-control"
+                                       value="${editComp.amount}"
+                                       required />
+                            </div>
+
+                            <!-- Editable Description -->
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <input type="text"
+                                       name="description"
+                                       class="form-control"
+                                       value="${editComp.description}"
+                                       required />
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                <i class="fa fa-save"></i> Update
+                            </button>
+
+                            <a href="${pageContext.request.contextPath}/compensation/${userId}"
+                               class="btn btn-secondary">
+                                Cancel
+                            </a>
+
+                        </form>
+
+                    </div>
+                </div>
+            </c:if>
+
         </div>
 
     </div>
