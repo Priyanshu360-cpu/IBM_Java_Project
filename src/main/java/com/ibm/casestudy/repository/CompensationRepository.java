@@ -30,11 +30,17 @@ public interface CompensationRepository  extends JpaRepository<Compensation, Lon
     	        @Param("endDate") YearMonth endDate,
     	        Pageable pageable
     	);
-	List<Compensation> findByUserIdAndDate(Long userId, YearMonth ym);
-	@Query("SELECT c FROM Compensation c WHERE c.user.id = :userId AND c.date >= :start AND c.date <= :end ORDER BY c.date ASC")
-    List<Compensation> findByUserAndMonth(@Param("userId") Long userId,
-                                              @Param("start") LocalDate start,
-                                              @Param("end") LocalDate end);
+    @Query("SELECT c FROM Compensation c " +
+    	       "WHERE c.user.id = :userId " +
+    	       "AND YEAR(c.date) = :year " +
+    	       "AND MONTH(c.date) = :month " +
+    	       "ORDER BY c.date ASC")
+    	List<Compensation> findByUserAndMonth(
+    	        @Param("userId") Long userId,
+    	        @Param("year") int year,
+    	        @Param("month") int month);
+
+
 
 
 

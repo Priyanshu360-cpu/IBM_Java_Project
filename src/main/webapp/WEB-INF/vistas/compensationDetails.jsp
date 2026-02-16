@@ -2,7 +2,6 @@
     pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
-<!-- This JSP is used as a fragment for modal content -->
 <table class="table table-bordered table-striped align-middle">
     <thead class="table-dark">
         <tr>

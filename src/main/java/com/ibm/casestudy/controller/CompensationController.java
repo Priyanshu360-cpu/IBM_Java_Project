@@ -96,14 +96,15 @@ public class CompensationController {
 
 	    if (userId == null || month == null || month.isEmpty()) {
 	        model.addAttribute("compensations", Collections.emptyList());
-	        return "compensationDetails :: detailTable";
+	        return "compensationDetails";
 	    }
 
 	    YearMonth yearMonth = YearMonth.parse(month);
+	    System.out.println(yearMonth);
 	    List<Compensation> compensations = service.findByUserAndMonth(userId, yearMonth);
-
+	    System.out.println(compensations);
 	    model.addAttribute("compensations", compensations);
-	    return "compensationDetails :: detailTable"; 
+	    return "compensationDetails"; 
 	}
 
 

@@ -15,6 +15,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class CompensationService {
@@ -58,9 +59,10 @@ public class CompensationService {
             return Collections.emptyList();
         }
 
-        LocalDate start = month.atDay(1);
-        LocalDate end = month.atEndOfMonth();
+        List<Compensation> allUserCompensations = repo.findByUserId(userId);
 
-        return repo.findByUserAndMonth(userId, start, end);
+        return allUserCompensations.stream()
+                .filter(c -> month.equals(c.getDate()))
+                .collect(Collectors.toList());
     }
 }

@@ -8,10 +8,8 @@
     <meta charset="UTF-8">
     <title>Compensation Management</title>
 
-    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Font Awesome Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
 
     <style>
@@ -28,7 +26,6 @@
 
 <div class="container mt-5">
 
-    <!-- Page Header -->
     <div class="text-center mb-4">
         <h2>Compensation Management</h2>
         <p class="text-muted">Employee ID: ${userId}</p>
