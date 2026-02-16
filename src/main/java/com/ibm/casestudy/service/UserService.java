@@ -25,19 +25,22 @@ public class UserService {
 		user.setPosition(dto.getPosition());
 		repo.save(user);
 	}
+	
 
 	public List<User> getAllUsers() {
 		return repo.findAll();
 	}
+	public Optional<User> getUserbyID(Long id) {
+		return repo.findById(id);
+	}
 
-	public void editUser(User user) {
-		User optionalUser = repo.findById(user.getId()).orElseThrow(()->new RuntimeException("User not found"));
+	public void editUser(Long id,UserDTO user) {
+		User optionalUser = repo.findById(id).orElseThrow(()->new RuntimeException("User not found"));
 		optionalUser.setFirstName(user.getFirstName());
 		optionalUser.setLastName(user.getLastName());
 		optionalUser.setMiddleName(user.getMiddleName());
 		optionalUser.setBirthDate(user.getBirthDate());
 		optionalUser.setPosition(user.getPosition());
-		
 		repo.save(optionalUser);
 		
 	}

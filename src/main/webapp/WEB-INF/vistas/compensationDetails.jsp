@@ -9,6 +9,7 @@
             <th>Amount (Rs)</th>
             <th>Description</th>
             <th>Date</th>
+            <th> Edit </th>
         </tr>
     </thead>
     <tbody>
@@ -22,7 +23,8 @@
                 <td>Rs ${c.amount}</td>
                 <td>${c.description}</td>
                 <td>${c.date}</td>
-            </tr>
+				<td><a href="/casestudy/compensation-edit?id=${ c.compensationId }"> Edit</a></td>
+			</tr>
         </c:forEach>
 
         <c:if test="${empty compensations}">

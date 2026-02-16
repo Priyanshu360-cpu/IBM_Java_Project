@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -52,6 +53,18 @@ public class CompensationController {
 
 	    service.addCompensation(dto);
 	    return "redirect:/compensation?id=" + dto.getUserId();
+	}
+	@PostMapping("/compensation/edit")
+	public String editCompensation(@ModelAttribute("compensationDTO") CompensationDTO dto,@RequestParam("id") Long id) {
+		service.EditCompensation(id,dto);
+		return "home";
+	}
+	@GetMapping("/compensation-edit")
+	public String EditScreen(@RequestParam("id") Long id,Model model) {
+		Optional<Compensation> compensation=service.getCompensationById(id);
+		model.addAttribute("compensationId",id);
+		model.addAttribute("compensation",compensation.get());
+		return "editCompensation";
 	}
 	@GetMapping("/searchcompensation")
 	public String searchCompensations(

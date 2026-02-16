@@ -15,6 +15,7 @@ import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -51,7 +52,10 @@ public class CompensationService {
     public List<Compensation> getCompensationByUserId(Long userId) {
         return repo.findByUserId(userId);
     }
-
+ 
+    public Optional<Compensation> getCompensationById(Long compensationId){
+    	return repo.findById(compensationId);
+    }
 
 
     public List<Compensation> findByUserAndMonth(Long userId, YearMonth month) {
@@ -64,5 +68,14 @@ public class CompensationService {
         return allUserCompensations.stream()
                 .filter(c -> month.equals(c.getDate()))
                 .collect(Collectors.toList());
+    }
+    
+    public void EditCompensation(Long id,CompensationDTO compensationDTO) {
+    	Compensation compensation=repo.findById(id).orElseThrow(()->new RuntimeException("User not found"));
+    	compensation.setAmount(compensationDTO.getAmount());
+    	compensation.setDate(compensationDTO.getDate());
+    	compensation.setDescription(compensationDTO.getDescription());
+    	compensation.setType(compensationDTO.getType());
+    	repo.save(compensation);
     }
 }

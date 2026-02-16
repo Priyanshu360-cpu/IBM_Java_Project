@@ -33,7 +33,6 @@
 
     <div class="row">
 
-        <!-- Compensation Form -->
         <div class="col-md-4">
             <div class="card shadow-sm">
                 <div class="card-header bg-dark text-white">
@@ -45,10 +44,8 @@
                     <form method="post"
                           action="${pageContext.request.contextPath}/compensation/add">
 
-                        <!-- Hidden User ID -->
                         <input type="hidden" name="userId" value="${userId}" />
 
-                        <!-- Type -->
                         <div class="mb-3">
                             <label class="form-label">Type</label>
                             <select name="type" class="form-select" required>
@@ -60,7 +57,6 @@
                             </select>
                         </div>
 
-                        <!-- Amount -->
                         <div class="mb-3">
                             <label class="form-label">Amount (₹)</label>
                             <input type="number"
@@ -70,7 +66,6 @@
                                    required />
                         </div>
 
-                        <!-- Description -->
                         <div class="mb-3">
                             <label class="form-label">Description</label>
                             <input type="text"
@@ -78,7 +73,6 @@
                                    class="form-control" />
                         </div>
 
-                        <!-- Pay Month -->
                         <div class="mb-3">
                             <label class="form-label">Pay Month</label>
                             <input type="month"
@@ -98,14 +92,22 @@
             </div>
         </div>
 
-        <!-- Compensation Table -->
         <div class="col-md-8">
             <div class="card shadow-sm">
                 <div class="card-header bg-secondary text-white">
                     Compensation History
                 </div>
-               <div id="compensationContainer"></div>
+                <div class="card-body">
 
+    <iframe 
+        src="${pageContext.request.contextPath}/searchcompensation?userId=${userId}"
+        width="100%"
+        height="600px"
+        style="border:none; border-radius:10px;">
+    </iframe>
+
+</div>
+<!-- 
 <script>
 fetch('${pageContext.request.contextPath}/searchcompensation?userId=${userId}')
     .then(response => response.text())
@@ -113,7 +115,7 @@ fetch('${pageContext.request.contextPath}/searchcompensation?userId=${userId}')
         document.getElementById("compensationContainer").innerHTML = data;
     });
 </script>
-
+ -->
                 
             </div>
         </div>

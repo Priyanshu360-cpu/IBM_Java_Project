@@ -1,6 +1,7 @@
 package com.ibm.casestudy.controller;
 
 import java.util.List;
+import java.util.Optional;
 
 import javax.validation.Valid;
 
@@ -45,28 +46,23 @@ public class UserController {
 
 	@GetMapping("/user")
 	public String userPage(Model model) {
-		model.addAttribute("userDTO", new UserDTO()); // for form
-		model.addAttribute("users", service.getAllUsers()); // to list users
+		model.addAttribute("userDTO", new UserDTO());
+		model.addAttribute("users", service.getAllUsers());
 		return "userform";
 	}
 
 	@GetMapping("/search")
-	public String search(
-@RequestParam(value = "firstName", required = false) String firstName,
-            @RequestParam(value = "lastName",  required = false) String lastName,
-            @RequestParam(value = "position",  required = false) String position,
-            Model model
-) {
-		// Normalize empty strings (optional but helps avoid strict equals on empty)
-		
+	public String search(@RequestParam(value = "firstName", required = false) String firstName,
+			@RequestParam(value = "lastName", required = false) String lastName,
+			@RequestParam(value = "position", required = false) String position, Model model) {
+
 		SearchDto searchDto = new SearchDto(firstName, lastName, position);
 		normalize(searchDto);
 
-		// Call service (should handle null/empty internally or as shown here)
 		List<User> users = service.searchEmployee(searchDto);
 
 		model.addAttribute("users", users);
-		return "search"; // resolves to search.jsp
+		return "search";
 	}
 
 	private void normalize(SearchDto dto) {
@@ -83,9 +79,26 @@ public class UserController {
 	public List<User> getUsers(@ModelAttribute SearchDto searchDto) {
 		return service.searchEmployee(searchDto);
 	}
+	@PostMapping("/user/edit")
+	public String editEmployee(
+	        @ModelAttribute("userDTO") UserDTO userDTO,
+	        @RequestParam("id") Long id) {
 
-	@PutMapping("/edit")
-	public void editEmployee(@ModelAttribute User user) {
-		service.editUser(user);
+	    service.editUser(id, userDTO);
+	    return "/home";
+	}
+
+	@GetMapping("/edit-employee")
+	public String editScreen(@Valid @ModelAttribute("userDTO") UserDTO userDTO, BindingResult result,@RequestParam(value = "id", required = true) Long id, Model model) {
+		Optional<User> user = service.getUserbyID(id);
+		System.out.println(user);
+		if (user == null)
+			return "userForm";
+
+		else {
+			model.addAttribute("user", user.get());
+			model.addAttribute("id",id);
+			return "editPage";
+		}
 	}
 }

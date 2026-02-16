@@ -24,7 +24,7 @@ public class UserDTO {
     
     @NotBlank(message="Date of Birth cant be empty")
     @PastOrPresent(message="Date of Birth cannot be in the future")
-    @DateTimeFormat(pattern = "yyyy-MM-dd")  // <-- THIS IS IMPORTANT
+    @DateTimeFormat(pattern = "yyyy-MM-dd")  
     private Date birthDate;
     
     @NotBlank(message="Position cant be empty")

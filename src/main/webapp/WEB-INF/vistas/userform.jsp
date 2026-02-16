@@ -169,6 +169,7 @@
                     <th>Last Name</th>
                     <th>Date of Birth</th>
                     <th>Position</th>
+                    <th>Edit User</th>
                 </tr>
             </thead>
             <tbody>
@@ -179,6 +180,9 @@
                         <td>${u.lastName}</td>
                         <td>${u.birthDate}</td>
                         <td>${u.position}</td>
+                        <td><a href="/casestudy/edit-employee?id=${ u.id }">
+                        Edit
+                        </a></td>
                     </tr>
                 </c:forEach>
             </tbody>
