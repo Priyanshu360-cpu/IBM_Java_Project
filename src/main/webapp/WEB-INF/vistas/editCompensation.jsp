@@ -46,7 +46,7 @@
 
 		<div class="mb-3">
 			<label class="form-label">Description</label> <input type="text"
-				name="description" class="form-control" />
+				name="description" class="form-control" value="${ compensation.description }" />
 		</div>
 
 		<div class="mb-3">
