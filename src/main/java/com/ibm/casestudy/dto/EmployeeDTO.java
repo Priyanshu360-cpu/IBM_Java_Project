@@ -10,7 +10,7 @@ import javax.validation.constraints.Size;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
-public class UserDTO {
+public class EmployeeDTO {
 
     @NotBlank(message="First Name cant be empty")
     @Size(min = 2, max = 50, message = "First Name must be 2-50 characters")

@@ -4,9 +4,9 @@ package com.ibm.casestudy.service;
 import com.ibm.casestudy.dto.CompensationDTO;
 import com.ibm.casestudy.exception.DuplicateSalaryException;
 import com.ibm.casestudy.model.Compensation;
-import com.ibm.casestudy.model.User;
+import com.ibm.casestudy.model.Employee;
 import com.ibm.casestudy.repository.CompensationRepository;
-import com.ibm.casestudy.repository.UserRepository;
+import com.ibm.casestudy.repository.EmployeeRepository;
 import com.ibm.casestudy.resources.Type;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,11 +26,11 @@ public class CompensationService {
 
     
     @Autowired
-    private UserRepository employeeRepository;
+    private EmployeeRepository employeeRepository;
 
     public void addCompensation(CompensationDTO dto) {
 
-        User user = employeeRepository.findById(dto.getUserId())
+        Employee user = employeeRepository.findById(dto.getUserId())
                 .orElseThrow(() -> new RuntimeException("Employee not found"));
 
         if (dto.getType() == Type.SALARY) {

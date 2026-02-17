@@ -35,7 +35,6 @@ public class CompensationSpecification {
 	                    cb.equal(root.get("user").get("id"), userId));
 	        }
 
-	        // ✅ Single Month
 	        if (singleDate != null) {
 	            predicate = cb.and(predicate,
 	                    cb.equal(root.get("date"), singleDate));

@@ -17,28 +17,28 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ibm.casestudy.dto.SearchDto;
-import com.ibm.casestudy.dto.UserDTO;
+import com.ibm.casestudy.dto.EmployeeDTO;
 import com.ibm.casestudy.exception.DuplicateEmployeeException;
-import com.ibm.casestudy.model.User;
-import com.ibm.casestudy.service.UserService;
+import com.ibm.casestudy.model.Employee;
+import com.ibm.casestudy.service.EmployeeService;
 
 @Controller
 @RequestMapping("/employee")
-public class UserController {
+public class EmployeeController {
 
 	@Autowired
-	private UserService service;
+	private EmployeeService service;
 
 	@GetMapping("/")
 	public String showUsers(Model model) {
-		List<User> users = service.getAllUsers();
+		List<Employee> users = service.getAllUsers();
 		model.addAttribute("users", users);
-		model.addAttribute("userDTO", new UserDTO());
+		model.addAttribute("userDTO", new EmployeeDTO());
 		return "userform";
 	}
 
 	@PostMapping("/add")
-	public String addUser(@Valid @ModelAttribute("userDTO") UserDTO userDTO, BindingResult result, Model model) {
+	public String addUser(@Valid @ModelAttribute("userDTO") EmployeeDTO userDTO, BindingResult result, Model model) {
 		if (result.hasErrors()) {
 			model.addAttribute("users", service.getAllUsers());
 			return "userform";
@@ -55,7 +55,7 @@ public class UserController {
 
 	@GetMapping("/employee")
 	public String userPage(Model model) {
-		model.addAttribute("userDTO", new UserDTO());
+		model.addAttribute("userDTO", new EmployeeDTO());
 		model.addAttribute("users", service.getAllUsers());
 		return "userform";
 	}
@@ -68,7 +68,7 @@ public class UserController {
 		SearchDto searchDto = new SearchDto(firstName, lastName, position);
 		normalize(searchDto);
 
-		List<User> users = service.searchEmployee(searchDto);
+		List<Employee> users = service.searchEmployee(searchDto);
 
 		model.addAttribute("users", users);
 		return "search";
@@ -85,12 +85,12 @@ public class UserController {
 	}
 
 	@GetMapping("/employees")
-	public List<User> getUsers(@ModelAttribute SearchDto searchDto) {
+	public List<Employee> getUsers(@ModelAttribute SearchDto searchDto) {
 		return service.searchEmployee(searchDto);
 	}
 
 	@PostMapping("/edit")
-	public String editEmployee(@Valid @ModelAttribute("userDTO") UserDTO userDTO, BindingResult result,
+	public String editEmployee(@Valid @ModelAttribute("userDTO") EmployeeDTO userDTO, BindingResult result,
 			@RequestParam("id") Long id, Model model) {
 
 		if (result.hasErrors()) {
@@ -111,15 +111,15 @@ public class UserController {
 	@GetMapping("/edit-employee")
 	public String editScreen(@RequestParam("id") Long id, Model model) {
 
-		Optional<User> userOptional = service.getUserbyID(id);
+		Optional<Employee> userOptional = service.getUserbyID(id);
 
 		if (!userOptional.isPresent()) {
 			return "redirect:/home";
 		}
 
-		User user = userOptional.get();
+		Employee user = userOptional.get();
 
-		UserDTO userDTO = new UserDTO();
+		EmployeeDTO userDTO = new EmployeeDTO();
 		userDTO.setFirstName(user.getFirstName());
 		userDTO.setMiddleName(user.getMiddleName());
 		userDTO.setLastName(user.getLastName());

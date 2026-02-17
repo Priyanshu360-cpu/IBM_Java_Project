@@ -1,10 +1,10 @@
 package com.ibm.casestudy.service;
 
 import com.ibm.casestudy.dto.SearchDto;
-import com.ibm.casestudy.dto.UserDTO;
+import com.ibm.casestudy.dto.EmployeeDTO;
 import com.ibm.casestudy.exception.DuplicateEmployeeException;
-import com.ibm.casestudy.model.User;
-import com.ibm.casestudy.repository.UserRepository;
+import com.ibm.casestudy.model.Employee;
+import com.ibm.casestudy.repository.EmployeeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,12 +12,12 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class UserService {
+public class EmployeeService {
 
 	@Autowired
-	private UserRepository repo;
+	private EmployeeRepository repo;
 
-	public void addUser(UserDTO dto) {
+	public void addUser(EmployeeDTO dto) {
 
 	    String middleName = dto.getMiddleName();
 
@@ -38,7 +38,7 @@ public class UserService {
 	                "Employee already exists with same name and birth date");
 	    }
 
-	    User user = new User();
+	    Employee user = new Employee();
 	    user.setFirstName(dto.getFirstName().trim());
 	    user.setMiddleName(middleName);
 	    user.setLastName(dto.getLastName().trim());
@@ -50,16 +50,16 @@ public class UserService {
 
 	
 
-	public List<User> getAllUsers() {
+	public List<Employee> getAllUsers() {
 		return repo.findAll();
 	}
-	public Optional<User> getUserbyID(Long id) {
+	public Optional<Employee> getUserbyID(Long id) {
 		return repo.findById(id);
 	}
 
-	public void editUser(Long id, UserDTO dto) {
+	public void editUser(Long id, EmployeeDTO dto) {
 
-	    User existingUser = repo.findById(id)
+	    Employee existingUser = repo.findById(id)
 	            .orElseThrow(() -> new RuntimeException("User not found"));
 
 	    String firstName = dto.getFirstName().trim();
@@ -73,7 +73,7 @@ public class UserService {
 	        }
 	    }
 
-	    Optional<User> duplicateUser = repo
+	    Optional<Employee> duplicateUser = repo
 	            .findByFirstNameIgnoreCaseAndMiddleNameIgnoreCaseAndLastNameIgnoreCaseAndBirthDate(
 	                    firstName,
 	                    middleName,
@@ -97,17 +97,17 @@ public class UserService {
 	}
 
 
-	public List<User> searchEmployee(SearchDto searchDto) {
+	public List<Employee> searchEmployee(SearchDto searchDto) {
 		String firstName = searchDto.getFirstName();
 		String lastName = searchDto.getLastName();
 		String position = searchDto.getPosition();
-		List<User> users = repo.search(firstName, lastName, position);
+		List<Employee> users = repo.search(firstName, lastName, position);
 		return users;
 	}
 	
-	public List<User> searchEmployee(String firstName, String lastName, String position) {
+	public List<Employee> searchEmployee(String firstName, String lastName, String position) {
 
-		List<User> users = repo.search(firstName, lastName, position);
+		List<Employee> users = repo.search(firstName, lastName, position);
 		return users;
 	}
 }

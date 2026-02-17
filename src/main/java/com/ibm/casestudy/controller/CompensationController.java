@@ -26,7 +26,7 @@ import com.ibm.casestudy.dto.MonthlyCompensationDTO;
 import com.ibm.casestudy.exception.DuplicateSalaryException;
 import com.ibm.casestudy.model.Compensation;
 import com.ibm.casestudy.repository.CompensationRepository;
-import com.ibm.casestudy.repository.UserRepository;
+import com.ibm.casestudy.repository.EmployeeRepository;
 import com.ibm.casestudy.service.CompensationService;
 
 @Controller
@@ -37,7 +37,7 @@ public class CompensationController {
     @Autowired
     private CompensationRepository compensationRepository;
     @Autowired
-    private UserRepository userRepository;
+    private EmployeeRepository userRepository;
 
 	@GetMapping("/")
 	public String show(@RequestParam("id") Long id, Model model) {

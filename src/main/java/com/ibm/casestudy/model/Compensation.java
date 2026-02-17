@@ -30,7 +30,7 @@ public class Compensation {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    private Employee user;
 
     // Getters and Setters
 
@@ -49,6 +49,6 @@ public class Compensation {
     public YearMonth getDate() { return date; }
     public void setDate(YearMonth date) { this.date = date; }
 
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
+    public Employee getUser() { return user; }
+    public void setUser(Employee user) { this.user = user; }
 }
