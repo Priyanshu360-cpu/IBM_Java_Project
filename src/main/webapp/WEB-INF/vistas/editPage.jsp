@@ -99,7 +99,9 @@
 </head>
 <body>
     <div class="card">
-        <h2>Edit User</h2>
+        <h2> <a href="/casestudy" style="text-decoration:none; margin-right:10px;">
+        ←
+    </a>Edit User</h2>
 
         <form:form action="${pageContext.request.contextPath}/employee/edit"
                    method="post"

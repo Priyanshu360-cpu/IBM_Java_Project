@@ -129,7 +129,10 @@ iframe {
 <div class="container">
 
     <div class="text-center">
-        <h2>Compensation Management</h2>
+        <h2>    <a href="/casestudy" style="text-decoration:none; margin-right:10px;">
+        ←
+    </a>
+        Compensation Management</h2>
         <p class="text-muted">Employee ID: ${userId}</p>
     </div>
 

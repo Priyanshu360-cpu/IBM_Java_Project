@@ -1,4 +1,6 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -168,7 +170,12 @@ table tr:nth-child(even) {
 <div class="container">
 
     <div class="text-center">
-        <h2>User Search</h2>
+<h2>
+    <a href="/casestudy" style="text-decoration:none; margin-right:10px;">
+        ←
+    </a>
+    Employee Search
+</h2>
         <p class="text-muted">Search employees by name or position</p>
     </div>
 

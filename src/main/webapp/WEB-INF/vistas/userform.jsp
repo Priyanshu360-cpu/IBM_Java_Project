@@ -1,6 +1,7 @@
 <%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -121,7 +122,9 @@
 <div class="container">
 
     <div class="card">
-        <h2>Add New Employee</h2>
+        <h2><a href="/casestudy" style="text-decoration:none; margin-right:10px;">
+        ←
+    </a>Add New Employee</h2>
 
         <form:form action="${pageContext.request.contextPath}/employee/add"
                    method="post"
