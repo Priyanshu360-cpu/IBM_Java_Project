@@ -6,12 +6,15 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import javax.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -49,23 +52,75 @@ public class CompensationController {
 	
 	@PostMapping("/compensation/add")
 	public String addCompensation(
-	        @ModelAttribute("compensationDTO") CompensationDTO dto) {
+	        @Valid @ModelAttribute("compensationDTO") CompensationDTO dto,
+	        BindingResult result,
+	        Model model) {
+
+	    if (result.hasErrors()) {
+	        model.addAttribute("compensation", 
+	            service.getCompensationByUserId(dto.getUserId()));
+	        model.addAttribute("userId", dto.getUserId());
+	        return "compensationView";
+	    }
 
 	    service.addCompensation(dto);
 	    return "redirect:/compensation?id=" + dto.getUserId();
 	}
+
 	@PostMapping("/compensation/edit")
-	public String editCompensation(@ModelAttribute("compensationDTO") CompensationDTO dto,@RequestParam("id") Long id) {
-		service.EditCompensation(id,dto);
-		return "home";
+	public String editCompensation(
+	        @Valid @ModelAttribute("compensationDTO") CompensationDTO dto,
+	        BindingResult result,
+	        Model model) {
+
+		if (result.hasErrors()) {
+		    System.out.println("Validation errors occurred:");
+		    result.getFieldErrors().forEach(error -> {
+		        System.out.println("Field: " + error.getField() + ", Rejected Value: " 
+		                           + error.getRejectedValue() + ", Message: " + error.getDefaultMessage());
+		    });
+
+		    result.getGlobalErrors().forEach(error -> {
+		        System.out.println("Global Error: " + error.getObjectName() + ", Message: " + error.getDefaultMessage());
+		    });
+
+		    Optional<Compensation> compensation = service.getCompensationById(dto.getId());
+		    compensation.ifPresent(c -> model.addAttribute("compensation", c));
+		    model.addAttribute("compensationId", dto.getId());
+
+		    return "editCompensation";
+		}
+
+
+	    service.EditCompensation(dto.getId(), dto);
+	    return "redirect:/searchcompensation";
 	}
+
+
 	@GetMapping("/compensation-edit")
-	public String EditScreen(@RequestParam("id") Long id,Model model) {
-		Optional<Compensation> compensation=service.getCompensationById(id);
-		model.addAttribute("compensationId",id);
-		model.addAttribute("compensation",compensation.get());
-		return "editCompensation";
+	public String EditScreen(@RequestParam("id") Long id, Model model) {
+	    Optional<Compensation> compensationOpt = service.getCompensationById(id);
+
+	    if (compensationOpt.isPresent()) {
+	        Compensation compensation = compensationOpt.get();
+
+	        CompensationDTO dto = new CompensationDTO();
+	        dto.setId(compensation.getCompensationId());
+	        dto.setAmount(compensation.getAmount());
+	        dto.setType(compensation.getType());
+	        dto.setDate(compensation.getDate());
+	        dto.setDescription(compensation.getDescription());
+	        dto.setUserId(compensation.getUser().getId());
+
+	        model.addAttribute("compensationDTO", dto);  
+	    } else {
+	        return "redirect:/";
+	    }
+
+	    return "editCompensation";
 	}
+
+
 	@GetMapping("/searchcompensation")
 	public String searchCompensations(
 	        @RequestParam(required = false) Long userId,

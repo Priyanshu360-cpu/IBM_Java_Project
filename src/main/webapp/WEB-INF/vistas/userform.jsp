@@ -111,6 +111,12 @@
 
 </head>
 <body>
+<c:if test="${param.success == 'true'}">
+    <script>
+        alert("User added successfully!");
+    </script>
+</c:if>
+
 
 <div class="container">
 

@@ -40,53 +40,55 @@
                 </div>
 
                 <div class="card-body">
+<form:form method="post"
+           modelAttribute="compensationDTO"
+           action="${pageContext.request.contextPath}/compensation/add">
 
-                    <form method="post"
-                          action="${pageContext.request.contextPath}/compensation/add">
+    <form:hidden path="userId" value="${userId}" />
 
-                        <input type="hidden" name="userId" value="${userId}" />
+    <div class="mb-3">
+        <label class="form-label">Type</label>
+        <form:select path="type" cssClass="form-select">
+            <form:option value="SALARY" label="Salary"/>
+            <form:option value="BONUS" label="Bonus"/>
+            <form:option value="COMMISSION" label="Commission"/>
+            <form:option value="ALLOWANCE" label="Allowance"/>
+            <form:option value="ADJUSTMENT" label="Adjustment"/>
+        </form:select>
+        <form:errors path="type" cssClass="text-danger"/>
+    </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">Type</label>
-                            <select name="type" class="form-select" required>
-                                <option value="SALARY">Salary</option>
-                                <option value="BONUS">Bonus</option>
-                                <option value="COMMISSION">Commission</option>
-                                <option value="ALLOWANCE">Allowance</option>
-                                <option value="ADJUSTMENT">Adjustment</option>
-                            </select>
-                        </div>
+    <div class="mb-3">
+        <label class="form-label">Amount (₹)</label>
+        <form:input path="amount"
+                    type="number"
+                    step="0.01"
+                    cssClass="form-control"/>
+        <form:errors path="amount" cssClass="text-danger"/>
+    </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">Amount (₹)</label>
-                            <input type="number"
-                                   step="0.01"
-                                   name="amount"
-                                   class="form-control"
-                                   required />
-                        </div>
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <form:input path="description"
+                    cssClass="form-control"/>
+        <form:errors path="description" cssClass="text-danger"/>
+    </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">Description</label>
-                            <input type="text"
-                                   name="description"
-                                   class="form-control" />
-                        </div>
+    <div class="mb-3">
+        <label class="form-label">Pay Month</label>
+        <form:input path="date"
+                    type="month"
+                    cssClass="form-control"/>
+        <form:errors path="date" cssClass="text-danger"/>
+    </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">Pay Month</label>
-                            <input type="month"
-                                   name="date"
-                                   class="form-control"
-                                   required />
-                        </div>
+    <button type="submit"
+            class="btn btn-primary w-100">
+        <i class="fa fa-plus"></i> Add Compensation
+    </button>
 
-                        <button type="submit"
-                                class="btn btn-primary w-100">
-                            <i class="fa fa-plus"></i> Add Compensation
-                        </button>
+</form:form>
 
-                    </form>
 
                 </div>
             </div>

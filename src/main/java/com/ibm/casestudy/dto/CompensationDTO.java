@@ -14,12 +14,20 @@ import org.springframework.format.annotation.DateTimeFormat;
 import com.ibm.casestudy.resources.Type;
 
 public class CompensationDTO {
+	public Long getId() {
+		return id;
+	}
 
-	@NotBlank(message = "Amount cant be null")
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	private Long id; 
+	@NotNull(message = "Amount cant be null")
     private Double amount;
 	
 	@Enumerated(EnumType.STRING)
-	@NotBlank(message="Types need to be provided")
+	@NotNull(message="Types need to be provided")
 	private Type type;
 
     
@@ -35,9 +43,10 @@ public class CompensationDTO {
 		this.userId = userId;
 	}
 
-	@NotBlank(message = "you need to select a valid employee to add compensation")
+	@NotNull(message = "you need to select a valid employee to add compensation")
     private Long userId;
 
+	@NotBlank(message="description cant be blank")
     @Size(min = 0, max = 500, message = "Description shouldn't exceed 500 characters")
     private String description;
     

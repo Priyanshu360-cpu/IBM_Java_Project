@@ -1,5 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+	    <%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
+	
 <!DOCTYPE html>
 <html>
 <head>
@@ -7,6 +9,12 @@
 <title>Compensation Edit Page</title>
 
 <style>
+.text-danger{
+        color: #e74c3c;
+        font-size: 13px;
+        margin-top: 5px;
+        display: block;
+}
 	body {
 		margin: 0;
 		padding: 0;
@@ -91,49 +99,48 @@
 
 	<div class="card">
 		<h2>Edit Compensation</h2>
+<form:form method="post"
+           action="${pageContext.request.contextPath}/compensation/edit"
+           modelAttribute="compensationDTO">
 
-		<form method="post"
-			action="${pageContext.request.contextPath}/compensation/edit">
+    <form:hidden path="id" />
+<form:hidden path="userId"/>
 
-			<input type="hidden" name="id" value="${compensationId}" />
+    <div class="form-group">
+        <label>Type</label>
+        <form:select path="type" cssClass="form-control">
+            <form:option value="" label="-- Select Type --"/>
+            <form:option value="SALARY" label="Salary"/>
+            <form:option value="BONUS" label="Bonus"/>
+            <form:option value="COMMISSION" label="Commission"/>
+            <form:option value="ALLOWANCE" label="Allowance"/>
+            <form:option value="ADJUSTMENT" label="Adjustment"/>
+        </form:select>
+        <form:errors path="type" cssClass="text-danger"/>
+    </div>
 
-			<div class="form-group">
-				<label>Type</label>
-				<select name="type" required>
-					<option value="SALARY"
-						${compensation.type == 'SALARY' ? 'selected' : ''}>Salary</option>
-					<option value="BONUS"
-						${compensation.type == 'BONUS' ? 'selected' : ''}>Bonus</option>
-					<option value="COMMISSION"
-						${compensation.type == 'COMMISSION' ? 'selected' : ''}>Commission</option>
-					<option value="ALLOWANCE"
-						${compensation.type == 'ALLOWANCE' ? 'selected' : ''}>Allowance</option>
-					<option value="ADJUSTMENT"
-						${compensation.type == 'ADJUSTMENT' ? 'selected' : ''}>Adjustment</option>
-				</select>
-			</div>
+    <div class="form-group">
+        <label>Amount (₹)</label>
+        <form:input path="amount" type="number" step="0.01" cssClass="form-control"/>
+        <form:errors path="amount" cssClass="text-danger"/>
+    </div>
 
-			<div class="form-group">
-				<label>Amount (₹)</label>
-				<input type="number" step="0.01" name="amount"
-					required value="${compensation.amount}" />
-			</div>
+    <div class="form-group">
+        <label>Description</label>
+        <form:input path="description" cssClass="form-control"/>
+        <form:errors path="description" cssClass="text-danger"/>
+    </div>
 
-			<div class="form-group">
-				<label>Description</label>
-				<input type="text" name="description"
-					value="${compensation.description}" />
-			</div>
+    <div class="form-group">
+        <label>Pay Month</label>
+        <form:input path="date" type="month" cssClass="form-control"/>
+        <form:errors path="date" cssClass="text-danger"/>
+    </div>
 
-			<div class="form-group">
-				<label>Pay Month</label>
-				<input type="month" name="date"
-					required value="${compensation.date}" />
-			</div>
+    <button type="submit">Update Compensation</button>
+</form:form>
 
-			<button type="submit">Update Compensation</button>
 
-		</form>
 	</div>
 
 </body>

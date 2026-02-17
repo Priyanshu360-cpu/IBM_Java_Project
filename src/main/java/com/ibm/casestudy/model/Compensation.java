@@ -2,6 +2,7 @@ package com.ibm.casestudy.model;
 
 import java.time.YearMonth;
 import javax.persistence.*;
+import javax.validation.constraints.NotNull;
 
 import com.ibm.casestudy.resources.Type;
 
@@ -16,11 +17,12 @@ public class Compensation {
     @Column(nullable = false)
     private Double amount;
 
+    @NotNull(message="description cant be empty")
     @Column(nullable = true)
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false) 
+    @Column(nullable = false)
     private Type type;
 
     @Column(nullable = false)

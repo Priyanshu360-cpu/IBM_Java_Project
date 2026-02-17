@@ -26,12 +26,12 @@ public class CompensationService {
 
     
     @Autowired
-    private UserRepository userRepository;
+    private UserRepository employeeRepository;
 
     public void addCompensation(CompensationDTO dto) {
 
-        User user = userRepository.findById(dto.getUserId())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        User user = employeeRepository.findById(dto.getUserId())
+                .orElseThrow(() -> new RuntimeException("Employee not found"));
 
         Compensation compensation = new Compensation();
         compensation.setAmount(dto.getAmount());

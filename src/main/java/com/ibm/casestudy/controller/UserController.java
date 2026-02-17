@@ -41,7 +41,7 @@ public class UserController {
 			return "userform";
 		}
 		service.addUser(userDTO);
-		return "redirect:/user";
+	    return "redirect:/user?success=true";
 	}
 
 	@GetMapping("/user")
@@ -79,26 +79,42 @@ public class UserController {
 	public List<User> getUsers(@ModelAttribute SearchDto searchDto) {
 		return service.searchEmployee(searchDto);
 	}
-	@PostMapping("/user/edit")
-	public String editEmployee(
-	        @ModelAttribute("userDTO") UserDTO userDTO,
-	        @RequestParam("id") Long id) {
 
-	    service.editUser(id, userDTO);
-	    return "/home";
+	@PostMapping("/user/edit")
+	public String editEmployee(@Valid @ModelAttribute("userDTO") UserDTO userDTO, BindingResult result,
+			@RequestParam("id") Long id, Model model) {
+
+		if (result.hasErrors()) {
+			model.addAttribute("id", id);
+			return "editPage";
+		}
+
+		service.editUser(id, userDTO);
+
+		return "redirect:/user";
 	}
 
 	@GetMapping("/edit-employee")
-	public String editScreen(@Valid @ModelAttribute("userDTO") UserDTO userDTO, BindingResult result,@RequestParam(value = "id", required = true) Long id, Model model) {
-		Optional<User> user = service.getUserbyID(id);
-		System.out.println(user);
-		if (user == null)
-			return "userForm";
+	public String editScreen(@RequestParam("id") Long id, Model model) {
 
-		else {
-			model.addAttribute("user", user.get());
-			model.addAttribute("id",id);
-			return "editPage";
+		Optional<User> userOptional = service.getUserbyID(id);
+
+		if (!userOptional.isPresent()) {
+			return "redirect:/home";
 		}
+
+		User user = userOptional.get();
+
+		UserDTO userDTO = new UserDTO();
+		userDTO.setFirstName(user.getFirstName());
+		userDTO.setMiddleName(user.getMiddleName());
+		userDTO.setLastName(user.getLastName());
+		userDTO.setBirthDate(user.getBirthDate());
+		userDTO.setPosition(user.getPosition());
+
+		model.addAttribute("userDTO", userDTO);
+		model.addAttribute("id", id);
+
+		return "editPage";
 	}
 }

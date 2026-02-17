@@ -18,4 +18,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
         @Param("lastName")  String lastName,
         @Param("position") String position
     );
+    
 }
