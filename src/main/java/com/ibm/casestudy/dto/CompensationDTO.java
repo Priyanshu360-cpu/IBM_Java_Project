@@ -12,7 +12,8 @@ import javax.validation.constraints.Size;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import com.ibm.casestudy.resources.Type;
-
+import com.ibm.casestudy.validation.ValidDescription;
+@ValidDescription
 public class CompensationDTO {
 	public Long getId() {
 		return id;
@@ -46,8 +47,6 @@ public class CompensationDTO {
 	@NotNull(message = "you need to select a valid employee to add compensation")
     private Long userId;
 
-	@NotBlank(message="description cant be blank")
-    @Size(min = 0, max = 500, message = "Description shouldn't exceed 500 characters")
     private String description;
     
 
