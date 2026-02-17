@@ -23,9 +23,10 @@ public class UserDTO {
     private String lastName;
     
 
-    @Size(min = 0, max = 50, message = "Middle Name must not exceed 50 characters")
-    @Pattern(regexp = "^[A-Za-z]+$", message = "Middle Name must contain only letters")
+    @Size(max = 50, message = "Middle Name must not exceed 50 characters")
+    @Pattern(regexp = "^[A-Za-z]*$", message = "Middle Name must contain only letters")
     private String middleName;
+
     
     @NotNull(message="Date of Birth cant be empty")
     @PastOrPresent(message="Date of Birth cannot be in the future")

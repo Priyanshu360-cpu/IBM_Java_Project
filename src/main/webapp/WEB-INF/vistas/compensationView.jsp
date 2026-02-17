@@ -81,7 +81,11 @@
                     cssClass="form-control"/>
         <form:errors path="date" cssClass="text-danger"/>
     </div>
-
+<c:if test="${not empty salaryError}">
+    <div class="text-danger">
+        ${salaryError}
+    </div>
+</c:if>
     <button type="submit"
             class="btn btn-primary w-100">
         <i class="fa fa-plus"></i> Add Compensation

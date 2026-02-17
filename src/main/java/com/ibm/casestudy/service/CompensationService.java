@@ -2,16 +2,16 @@ package com.ibm.casestudy.service;
 
 
 import com.ibm.casestudy.dto.CompensationDTO;
-import com.ibm.casestudy.dto.CompensationSearchDTO;
-import com.ibm.casestudy.dto.UserDTO;
+import com.ibm.casestudy.exception.DuplicateSalaryException;
 import com.ibm.casestudy.model.Compensation;
 import com.ibm.casestudy.model.User;
 import com.ibm.casestudy.repository.CompensationRepository;
 import com.ibm.casestudy.repository.UserRepository;
+import com.ibm.casestudy.resources.Type;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.Collections;
 import java.util.List;
@@ -33,15 +33,31 @@ public class CompensationService {
         User user = employeeRepository.findById(dto.getUserId())
                 .orElseThrow(() -> new RuntimeException("Employee not found"));
 
+        if (dto.getType() == Type.SALARY) {
+
+            boolean salaryExists = repo
+                    .findByUserIdAndTypeAndDate(
+                            dto.getUserId(),
+                            Type.SALARY,
+                            dto.getDate())
+                    .isPresent();
+
+            if (salaryExists) {
+                throw new DuplicateSalaryException(
+                        "Salary already exists for this employee for this month");
+            }
+        }
+
         Compensation compensation = new Compensation();
         compensation.setAmount(dto.getAmount());
         compensation.setType(dto.getType());
         compensation.setDescription(dto.getDescription());
         compensation.setDate(dto.getDate());
-        compensation.setUser(user);   
+        compensation.setUser(user);
 
         repo.save(compensation);
-    };
+    }
+
     
     
 
@@ -70,12 +86,29 @@ public class CompensationService {
                 .collect(Collectors.toList());
     }
     
-    public void EditCompensation(Long id,CompensationDTO compensationDTO) {
-    	Compensation compensation=repo.findById(id).orElseThrow(()->new RuntimeException("User not found"));
-    	compensation.setAmount(compensationDTO.getAmount());
-    	compensation.setDate(compensationDTO.getDate());
-    	compensation.setDescription(compensationDTO.getDescription());
-    	compensation.setType(compensationDTO.getType());
-    	repo.save(compensation);
+    public void EditCompensation(Long id, CompensationDTO dto) {
+        Compensation compensation = repo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Compensation not found"));
+
+        if (dto.getType() == Type.SALARY) {
+            boolean salaryExists = repo.findByUserIdAndTypeAndDate(dto.getUserId(), Type.SALARY, dto.getDate())
+                    .filter(c -> !c.getCompensationId().equals(id)) 
+                    .isPresent();
+
+            if (salaryExists) {
+                throw new DuplicateSalaryException(
+                        "Salary already exists for this employee for this month");
+            }
+        }
+
+        compensation.setAmount(dto.getAmount());
+        compensation.setDate(dto.getDate());
+        compensation.setDescription(dto.getDescription());
+        compensation.setType(dto.getType());
+        compensation.setUser(employeeRepository.findById(dto.getUserId())
+                .orElseThrow(() -> new RuntimeException("Employee not found")));
+
+        repo.save(compensation);
     }
+
 }

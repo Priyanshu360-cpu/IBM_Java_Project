@@ -1,5 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+	<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+	
 	    <%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
 	
 <!DOCTYPE html>
@@ -95,10 +97,13 @@
 </style>
 
 </head>
+
 <body>
+
 
 	<div class="card">
 		<h2>Edit Compensation</h2>
+		
 <form:form method="post"
            action="${pageContext.request.contextPath}/compensation/edit"
            modelAttribute="compensationDTO">
@@ -136,7 +141,11 @@
         <form:input path="date" type="month" cssClass="form-control"/>
         <form:errors path="date" cssClass="text-danger"/>
     </div>
-
+<c:if test="${not empty salaryError}">
+    <div class="text-danger">
+        ${salaryError}
+    </div>
+</c:if>
     <button type="submit">Update Compensation</button>
 </form:form>
 

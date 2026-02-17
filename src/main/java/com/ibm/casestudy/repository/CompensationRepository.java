@@ -1,8 +1,8 @@
 package com.ibm.casestudy.repository;
 
-import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -13,6 +13,7 @@ import org.springframework.data.repository.query.Param;
 
 import com.ibm.casestudy.dto.MonthlyCompensationDTO;
 import com.ibm.casestudy.model.Compensation;
+import com.ibm.casestudy.resources.Type;
 
 public interface CompensationRepository  extends JpaRepository<Compensation, Long>,JpaSpecificationExecutor<Compensation> {
     List<Compensation> findByUserId(Long userId);
@@ -40,8 +41,9 @@ public interface CompensationRepository  extends JpaRepository<Compensation, Lon
     	        @Param("year") int year,
     	        @Param("month") int month);
 
-
-
-
-
+    Optional<Compensation> findByUserIdAndTypeAndDate(
+            Long userId,
+            Type type,
+            YearMonth date
+    );
 }

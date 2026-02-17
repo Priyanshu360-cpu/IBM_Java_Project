@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ibm.casestudy.dto.CompensationDTO;
 import com.ibm.casestudy.dto.MonthlyCompensationDTO;
+import com.ibm.casestudy.exception.DuplicateSalaryException;
 import com.ibm.casestudy.model.Compensation;
 import com.ibm.casestudy.repository.CompensationRepository;
 import com.ibm.casestudy.repository.UserRepository;
@@ -57,13 +58,19 @@ public class CompensationController {
 	        Model model) {
 
 	    if (result.hasErrors()) {
-	        model.addAttribute("compensation", 
-	            service.getCompensationByUserId(dto.getUserId()));
+	        model.addAttribute("compensation", service.getCompensationByUserId(dto.getUserId()));
 	        model.addAttribute("userId", dto.getUserId());
 	        return "compensationView";
 	    }
 
-	    service.addCompensation(dto);
+	    try {
+	        service.addCompensation(dto);
+	    } catch (DuplicateSalaryException ex) {
+	        model.addAttribute("compensation", service.getCompensationByUserId(dto.getUserId()));
+	        model.addAttribute("userId", dto.getUserId());
+	        model.addAttribute("salaryError", ex.getMessage());
+	        return "compensationView"; 
+	    }
 	    return "redirect:/compensation?id=" + dto.getUserId();
 	}
 
@@ -73,28 +80,39 @@ public class CompensationController {
 	        BindingResult result,
 	        Model model) {
 
-		if (result.hasErrors()) {
-		    System.out.println("Validation errors occurred:");
-		    result.getFieldErrors().forEach(error -> {
-		        System.out.println("Field: " + error.getField() + ", Rejected Value: " 
-		                           + error.getRejectedValue() + ", Message: " + error.getDefaultMessage());
-		    });
+	    if (result.hasErrors()) {
+	        System.out.println("Validation errors occurred:");
+	        result.getFieldErrors().forEach(error -> {
+	            System.out.println("Field: " + error.getField() + ", Rejected Value: " 
+	                               + error.getRejectedValue() + ", Message: " + error.getDefaultMessage());
+	        });
 
-		    result.getGlobalErrors().forEach(error -> {
-		        System.out.println("Global Error: " + error.getObjectName() + ", Message: " + error.getDefaultMessage());
-		    });
+	        result.getGlobalErrors().forEach(error -> {
+	            System.out.println("Global Error: " + error.getObjectName() + ", Message: " + error.getDefaultMessage());
+	        });
 
-		    Optional<Compensation> compensation = service.getCompensationById(dto.getId());
-		    compensation.ifPresent(c -> model.addAttribute("compensation", c));
-		    model.addAttribute("compensationId", dto.getId());
+	        Optional<Compensation> compensation = service.getCompensationById(dto.getId());
+	        compensation.ifPresent(c -> model.addAttribute("compensation", c));
+	        model.addAttribute("compensationId", dto.getId());
 
-		    return "editCompensation";
-		}
+	        return "editCompensation";
+	    }
 
+	    try {
+	        service.EditCompensation(dto.getId(), dto);
+	    } catch (DuplicateSalaryException ex) {
+	        Optional<Compensation> compensation = service.getCompensationById(dto.getId());
+	        compensation.ifPresent(c -> model.addAttribute("compensation", c));
+	        model.addAttribute("compensationId", dto.getId());
+	        model.addAttribute("salaryError", ex.getMessage());
 
-	    service.EditCompensation(dto.getId(), dto);
+	        return "editCompensation";
+	    }
+
+	    // 4️⃣ Success -> redirect
 	    return "redirect:/searchcompensation";
 	}
+
 
 
 	@GetMapping("/compensation-edit")
