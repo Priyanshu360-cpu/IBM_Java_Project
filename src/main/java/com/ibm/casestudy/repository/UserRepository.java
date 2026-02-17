@@ -1,6 +1,8 @@
 package com.ibm.casestudy.repository;
 
+import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -17,6 +19,12 @@ public interface UserRepository extends JpaRepository<User, Long> {
         @Param("firstName") String firstName,
         @Param("lastName")  String lastName,
         @Param("position") String position
+    );
+    Optional<User> findByFirstNameIgnoreCaseAndMiddleNameIgnoreCaseAndLastNameIgnoreCaseAndBirthDate(
+            String firstName,
+            String middleName,
+            String lastName,
+            Date birthDate
     );
     
 }

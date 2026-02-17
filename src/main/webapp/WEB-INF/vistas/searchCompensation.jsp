@@ -1,85 +1,252 @@
-<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Search Compensation</title>
+<title>Search Compensation</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
 
-    <style>
-        body { background-color: #f4f6f9; }
-        .card { border-radius: 15px; }
-        .table thead { background-color: #343a40; color: white; }
-        .pointer { cursor: pointer; }
-    </style>
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 50px auto;
+}
+
+.text-center { text-align: center; }
+.text-muted { color: #777; }
+
+.card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 15px 20px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.bg-dark { background-color: #343a40; }
+.bg-secondary { background-color: #6c757d; }
+
+.card-body { padding: 25px; }
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.col-3 { flex: 1 1 calc(25% - 20px); min-width: 220px; }
+.col-4 { flex: 1 1 calc(33% - 20px); min-width: 250px; }
+.col-2 { flex: 1 1 calc(16% - 20px); min-width: 180px; }
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-primary:hover { background-color: #0056b3; }
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover { background-color: #545b62; }
+
+.btn-outline {
+    background: white;
+    border: 1px solid #6c757d;
+    color: #6c757d;
+}
+
+.btn-outline:hover {
+    background: #6c757d;
+    color: white;
+}
+
+.text-end { text-align: right; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+table th {
+    background-color: #343a40;
+    color: white;
+}
+
+table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.pointer { cursor: pointer; }
+
+/* Collapse */
+.collapse {
+    display: none;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 15px 20px;
+    background-color: #343a40;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+}
+</style>
 </head>
 
 <body>
 
-<div class="container mt-5">
+<div class="container">
 
-    <div class="text-center mb-4">
-        <h2 class="fw-bold">Compensation Search</h2>
+    <div class="text-center">
+        <h2>Compensation Search</h2>
         <p class="text-muted">Search and Filter Employee Compensation Records</p>
     </div>
 
-    <div class="card shadow-sm mb-4">
-        <div class="card-header bg-dark text-white">
-            <i class="fa fa-search"></i> Search Filters
-        </div>
+    <div class="card">
+        <div class="card-header bg-dark">Search Filters</div>
         <div class="card-body">
-            <form method="get" action="${pageContext.request.contextPath}/searchcompensation">
-                <div class="row g-3">
-                    <div class="col-md-3">
-                        <label class="form-label">Employee</label>
-                        <select name="userId" class="form-select">
+
+            <form method="get"
+                action="${pageContext.request.contextPath}/compensation/searchcompensation">
+
+                <div class="row">
+                    <div class="col-3">
+                        <label>Employee</label>
+                        <select name="userId">
                             <option value="">All</option>
                             <c:forEach var="user" items="${users}">
-                                <option value="${user.id}">${user.firstName} ${user.lastName}</option>
+                                <option value="${user.id}">
+                                    ${user.firstName} ${user.lastName}
+                                </option>
                             </c:forEach>
                         </select>
                     </div>
-                    <div class="col-md-3">
-                        <label class="form-label">Single Month</label>
-                        <input type="month" name="date" class="form-control"/>
+
+                    <div class="col-3">
+                        <label>Single Month</label>
+                        <input type="month" name="date"/>
                     </div>
-                    <div class="col-md-3">
-                        <label class="form-label">From Month</label>
-                        <input type="month" name="fromDate" class="form-control"/>
+
+                    <div class="col-3">
+                        <label>From Month</label>
+                        <input type="month" name="fromDate"/>
                     </div>
-                    <div class="col-md-3">
-                        <label class="form-label">To Month</label>
-                        <input type="month" name="toDate" class="form-control"/>
+
+                    <div class="col-3">
+                        <label>To Month</label>
+                        <input type="month" name="toDate"/>
                     </div>
                 </div>
 
-                <div class="mt-3">
-                    <button class="btn btn-outline-secondary" type="button"
-                            data-bs-toggle="collapse" data-bs-target="#advancedFilters">
-                        <i class="fa fa-filter"></i> Advanced Filters
+                <div style="margin-top:20px;">
+                    <button type="button" class="btn btn-outline"
+                        onclick="toggleAdvanced()">
+                        Advanced Filters
                     </button>
                 </div>
 
-                <div class="collapse mt-3" id="advancedFilters">
-                    <div class="row g-3">
-                        <div class="col-md-3">
-                            <label class="form-label">Min Amount</label>
-                            <input type="number" step="0.01" name="minAmount" class="form-control"/>
+                <div class="collapse" id="advancedFilters" style="margin-top:20px;">
+                    <div class="row">
+                        <div class="col-3">
+                            <label>Min Amount</label>
+                            <input type="number" step="0.01" name="minAmount"/>
                         </div>
-                        <div class="col-md-3">
-                            <label class="form-label">Max Amount</label>
-                            <input type="number" step="0.01" name="maxAmount" class="form-control"/>
+                        <div class="col-3">
+                            <label>Max Amount</label>
+                            <input type="number" step="0.01" name="maxAmount"/>
                         </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Description</label>
-                            <input type="text" name="description" class="form-control"/>
+                        <div class="col-4">
+                            <label>Description</label>
+                            <input type="text" name="description"/>
                         </div>
-                        <div class="col-md-2">
-                            <label class="form-label">Type</label>
-                            <select name="type" class="form-select">
+                        <div class="col-2">
+                            <label>Type</label>
+                            <select name="type">
                                 <option value="">All</option>
                                 <option value="SALARY">Salary</option>
                                 <option value="BONUS">Bonus</option>
@@ -91,20 +258,20 @@
                     </div>
                 </div>
 
-                <div class="mt-4 text-end">
-                    <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Search</button>
-                    <a href="${pageContext.request.contextPath}/searchcompensation" class="btn btn-secondary"><i class="fa fa-eraser"></i> Clear</a>
+                <div style="margin-top:30px;" class="text-end">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    <a href="${pageContext.request.contextPath}/compensation/searchcompensation"
+                       class="btn btn-secondary">Clear</a>
                 </div>
+
             </form>
         </div>
     </div>
 
-    <div class="card shadow-sm">
-        <div class="card-header bg-secondary text-white">
-            <i class="fa fa-table"></i> Summary Results
-        </div>
-        <div class="card-body table-responsive">
-            <table class="table table-hover table-bordered align-middle">
+    <div class="card">
+        <div class="card-header bg-secondary">Summary Results</div>
+        <div class="card-body">
+            <table>
                 <thead>
                     <tr>
                         <th>User ID</th>
@@ -120,16 +287,19 @@
                             <td>${s.firstName} ${s.lastName}</td>
                             <td>${s.month}</td>
                             <td>
-                                <button class="btn btn-link fw-bold pointer"
-                                        onclick="loadDetails('${s.userId}', '${s.month}')">
+                                <button class="btn pointer"
+                                    onclick="loadDetails('${s.userId}', '${s.month}')">
                                     Rs ${s.totalAmount}
                                 </button>
                             </td>
                         </tr>
                     </c:forEach>
+
                     <c:if test="${empty summaryList}">
                         <tr>
-                            <td colspan="4" class="text-center text-muted">No records found.</td>
+                            <td colspan="4" class="text-center text-muted">
+                                No records found.
+                            </td>
                         </tr>
                     </c:if>
                 </tbody>
@@ -139,48 +309,39 @@
 
 </div>
 
-<div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content shadow">
-            <div class="modal-header bg-dark text-white">
-                <h5 class="modal-title">Compensation Details</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body" id="modalBody">
-            </div>
+<!-- Modal -->
+<div class="modal" id="detailModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span>Compensation Details</span>
+            <button class="close-btn" onclick="closeModal()">×</button>
         </div>
+        <div class="modal-body" id="modalBody"></div>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
 <script>
-    const detailModalEl = document.getElementById('detailModal');
-    const detailModal = new bootstrap.Modal(detailModalEl);
+function toggleAdvanced() {
+    const section = document.getElementById("advancedFilters");
+    section.style.display = section.style.display === "block" ? "none" : "block";
+}
 
-    detailModalEl.addEventListener('hidden.bs.modal', () => {
-        document.getElementById("modalBody").innerHTML = '';
-    });
+function loadDetails(userId, month) {
+    let url = `${window.location.origin}/casestudy/compensation/details?userId=` 
+              + userId + "&month=" + month;
 
-    function loadDetails(userId, month) {
-        if (!userId || !month) {
-            console.error("Missing userId or month:", userId, month);
-            return;
-        }
+    fetch(url)
+        .then(res => res.text())
+        .then(html => {
+            document.getElementById("modalBody").innerHTML = html;
+            document.getElementById("detailModal").style.display = "flex";
+        });
+}
 
-        let url = `${window.location.origin}/casestudy/details?userId=` + userId + "&month=" + month;
-
-        fetch(url)
-            .then(response => {
-                if (!response.ok) throw new Error("HTTP error " + response.status);
-                return response.text();
-            })
-            .then(html => {
-                document.getElementById("modalBody").innerHTML = html;
-                detailModal.show(); 
-            })
-            .catch(err => console.error(err));
-    }
+function closeModal() {
+    document.getElementById("detailModal").style.display = "none";
+    document.getElementById("modalBody").innerHTML = "";
+}
 </script>
 
 </body>

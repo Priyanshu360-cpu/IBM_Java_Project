@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+    
     <%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
@@ -100,7 +101,7 @@
     <div class="card">
         <h2>Edit User</h2>
 
-        <form:form action="${pageContext.request.contextPath}/user/edit"
+        <form:form action="${pageContext.request.contextPath}/employee/edit"
                    method="post"
                    modelAttribute="userDTO">
 
@@ -135,7 +136,11 @@
                 <form:input path="position" type="text" value="${ user.position }"/>
                 <form:errors path="position" cssClass="error"/>
             </div>
-
+<c:if test="${not empty duplicateError}">
+    <div class="error">
+        ${duplicateError}
+    </div>
+</c:if>
             <button type="submit" class="btn">Save User</button>
 
         </form:form>

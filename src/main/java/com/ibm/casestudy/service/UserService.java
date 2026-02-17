@@ -2,6 +2,7 @@ package com.ibm.casestudy.service;
 
 import com.ibm.casestudy.dto.SearchDto;
 import com.ibm.casestudy.dto.UserDTO;
+import com.ibm.casestudy.exception.DuplicateEmployeeException;
 import com.ibm.casestudy.model.User;
 import com.ibm.casestudy.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,14 +18,36 @@ public class UserService {
 	private UserRepository repo;
 
 	public void addUser(UserDTO dto) {
-		User user = new User();
-		user.setFirstName(dto.getFirstName());
-		user.setLastName(dto.getLastName());
-		user.setMiddleName(dto.getMiddleName());
-		user.setBirthDate(dto.getBirthDate());
-		user.setPosition(dto.getPosition());
-		repo.save(user);
+
+	    String middleName = dto.getMiddleName();
+
+	    if (middleName != null && middleName.trim().isEmpty()) {
+	        middleName = null;
+	    }
+
+	    boolean exists = repo
+	            .findByFirstNameIgnoreCaseAndMiddleNameIgnoreCaseAndLastNameIgnoreCaseAndBirthDate(
+	                    dto.getFirstName().trim(),
+	                    middleName,
+	                    dto.getLastName().trim(),
+	                    dto.getBirthDate())
+	            .isPresent();
+
+	    if (exists) {
+	        throw new DuplicateEmployeeException(
+	                "Employee already exists with same name and birth date");
+	    }
+
+	    User user = new User();
+	    user.setFirstName(dto.getFirstName().trim());
+	    user.setMiddleName(middleName);
+	    user.setLastName(dto.getLastName().trim());
+	    user.setBirthDate(dto.getBirthDate());
+	    user.setPosition(dto.getPosition());
+
+	    repo.save(user);
 	}
+
 	
 
 	public List<User> getAllUsers() {
@@ -34,16 +57,45 @@ public class UserService {
 		return repo.findById(id);
 	}
 
-	public void editUser(Long id,UserDTO user) {
-		User optionalUser = repo.findById(id).orElseThrow(()->new RuntimeException("User not found"));
-		optionalUser.setFirstName(user.getFirstName());
-		optionalUser.setLastName(user.getLastName());
-		optionalUser.setMiddleName(user.getMiddleName());
-		optionalUser.setBirthDate(user.getBirthDate());
-		optionalUser.setPosition(user.getPosition());
-		repo.save(optionalUser);
-		
+	public void editUser(Long id, UserDTO dto) {
+
+	    User existingUser = repo.findById(id)
+	            .orElseThrow(() -> new RuntimeException("User not found"));
+
+	    String firstName = dto.getFirstName().trim();
+	    String lastName = dto.getLastName().trim();
+	    String middleName = dto.getMiddleName();
+	    
+	    if (middleName != null) {
+	        middleName = middleName.trim();
+	        if (middleName.isEmpty()) {
+	            middleName = null;
+	        }
+	    }
+
+	    Optional<User> duplicateUser = repo
+	            .findByFirstNameIgnoreCaseAndMiddleNameIgnoreCaseAndLastNameIgnoreCaseAndBirthDate(
+	                    firstName,
+	                    middleName,
+	                    lastName,
+	                    dto.getBirthDate());
+
+	    if (duplicateUser.isPresent() && 
+	        !duplicateUser.get().getId().equals(id)) {
+
+	        throw new DuplicateEmployeeException(
+	                "Another employee already exists with same name and birth date");
+	    }
+
+	    existingUser.setFirstName(firstName);
+	    existingUser.setMiddleName(middleName);
+	    existingUser.setLastName(lastName);
+	    existingUser.setBirthDate(dto.getBirthDate());
+	    existingUser.setPosition(dto.getPosition());
+
+	    repo.save(existingUser);
 	}
+
 
 	public List<User> searchEmployee(SearchDto searchDto) {
 		String firstName = searchDto.getFirstName();

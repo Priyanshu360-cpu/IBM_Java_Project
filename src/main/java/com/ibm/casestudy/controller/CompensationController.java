@@ -18,6 +18,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ibm.casestudy.dto.CompensationDTO;
@@ -29,7 +30,7 @@ import com.ibm.casestudy.repository.UserRepository;
 import com.ibm.casestudy.service.CompensationService;
 
 @Controller
-
+@RequestMapping("/compensation")
 public class CompensationController {
 	@Autowired
 	private CompensationService service;
@@ -38,7 +39,7 @@ public class CompensationController {
     @Autowired
     private UserRepository userRepository;
 
-	@GetMapping("/compensation")
+	@GetMapping("/")
 	public String show(@RequestParam("id") Long id, Model model) {
 
 	    List<Compensation> list = service.getCompensationByUserId(id);
@@ -51,7 +52,7 @@ public class CompensationController {
 	}
 
 	
-	@PostMapping("/compensation/add")
+	@PostMapping("/add")
 	public String addCompensation(
 	        @Valid @ModelAttribute("compensationDTO") CompensationDTO dto,
 	        BindingResult result,
@@ -71,10 +72,10 @@ public class CompensationController {
 	        model.addAttribute("salaryError", ex.getMessage());
 	        return "compensationView"; 
 	    }
-	    return "redirect:/compensation?id=" + dto.getUserId();
+	    return "redirect:/compensation/?id=" + dto.getUserId();
 	}
 
-	@PostMapping("/compensation/edit")
+	@PostMapping("/edit")
 	public String editCompensation(
 	        @Valid @ModelAttribute("compensationDTO") CompensationDTO dto,
 	        BindingResult result,
@@ -109,8 +110,7 @@ public class CompensationController {
 	        return "editCompensation";
 	    }
 
-	    // 4️⃣ Success -> redirect
-	    return "redirect:/searchcompensation";
+	    return "redirect:/compensation/searchcompensation";
 	}
 
 

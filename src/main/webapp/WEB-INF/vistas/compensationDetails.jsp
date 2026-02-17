@@ -23,7 +23,7 @@
                 <td>Rs ${c.amount}</td>
                 <td>${c.description}</td>
                 <td>${c.date}</td>
-				<td><a href="/casestudy/compensation-edit?id=${ c.compensationId }"> Edit</a></td>
+				<td><a href="/casestudy/compensation/compensation-edit?id=${ c.compensationId }"> Edit</a></td>
 			</tr>
         </c:forEach>
 

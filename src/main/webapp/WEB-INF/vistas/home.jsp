@@ -157,15 +157,15 @@
         <h2>Functions</h2>
 
         <div class="function-item">
-            <a href="/casestudy/user">Add Employee</a>
+            <a href="/casestudy/employee/">Add Employee</a>
         </div>
 
         <div class="function-item">
-            <a href="/casestudy/search">Search Employee</a>
+            <a href="/casestudy/employee/search">Search Employee</a>
         </div>
 
         <div class="function-item">
-            <a href="/casestudy/searchcompensation">Compensation Management</a>
+            <a href="/casestudy/compensation/searchcompensation">Compensation Management</a>
         </div>
     </div>
 

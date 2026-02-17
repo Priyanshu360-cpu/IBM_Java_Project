@@ -5,7 +5,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>User Management</title>
+<title>Employee Management</title>
 
 <style>
     body {
@@ -120,11 +120,10 @@
 
 <div class="container">
 
-    <!-- Add User Form -->
     <div class="card">
-        <h2>Add New User</h2>
+        <h2>Add New Employee</h2>
 
-        <form:form action="${pageContext.request.contextPath}/user/add"
+        <form:form action="${pageContext.request.contextPath}/employee/add"
                    method="post"
                    modelAttribute="userDTO">
 
@@ -157,15 +156,19 @@
                 <form:input path="position" type="text"/>
                 <form:errors path="position" cssClass="error"/>
             </div>
+<c:if test="${not empty duplicateError}">
+    <div class="error">
+        ${duplicateError}
+    </div>
+</c:if>
 
-            <button type="submit" class="btn">Save User</button>
+            <button type="submit" class="btn">Save Employee</button>
 
         </form:form>
     </div>
 
-    <!-- User List -->
     <div class="card">
-        <h2>User List</h2>
+        <h2>Employee List</h2>
 
         <table>
             <thead>
@@ -186,7 +189,7 @@
                         <td>${u.lastName}</td>
                         <td>${u.birthDate}</td>
                         <td>${u.position}</td>
-                        <td><a href="/casestudy/edit-employee?id=${ u.id }">
+                        <td><a href="/casestudy/employee/edit-employee?id=${ u.id }">
                         Edit
                         </a></td>
                     </tr>
