@@ -71,7 +71,7 @@ public class CompensationController {
 	        model.addAttribute("salaryError", ex.getMessage());
 	        return "compensationView"; 
 	    }
-	    return "redirect:/compensation/?id=" + dto.getUserId();
+	    return "redirect:/compensation/?id=" + dto.getUserId()+"&success=true";
 	}
 
 	@PostMapping("/edit")
@@ -109,7 +109,7 @@ public class CompensationController {
 	        return "editCompensation";
 	    }
 
-	    return "redirect:/compensation/searchcompensation";
+	    return "redirect:/compensation/searchcompensation?editsuccess=true";
 	}
 
 

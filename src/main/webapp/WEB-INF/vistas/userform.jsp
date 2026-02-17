@@ -114,10 +114,14 @@
 <body>
 <c:if test="${param.success == 'true'}">
     <script>
-        alert("User added successfully!");
+        alert("Employee added successfully!");
     </script>
 </c:if>
-
+<c:if test="${param.editsuccess == 'true'}">
+    <script>
+        alert("Employee Edited successfully!");
+    </script>
+</c:if>
 
 <div class="container">
 

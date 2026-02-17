@@ -104,7 +104,7 @@ public class EmployeeController {
 			return "editPage";
 		}
 
-		return "redirect:/employee/";
+		return "redirect:/employee/?editsuccess=true";
 	}
 
 	@GetMapping("/edit-employee")

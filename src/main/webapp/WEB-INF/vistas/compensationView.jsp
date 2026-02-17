@@ -125,6 +125,11 @@ iframe {
 </head>
 
 <body>
+<c:if test="${param.success == 'true'}">
+    <script>
+        alert("Compensation added successfully!");
+    </script>
+</c:if>
 
 <div class="container">
 

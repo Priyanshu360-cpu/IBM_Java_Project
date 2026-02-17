@@ -100,7 +100,11 @@
 
 <body>
 
-
+<c:if test="${param.editsuccess == 'true'}">
+    <script>
+        alert("Compensation Edited successfully!");
+    </script>
+</c:if>
 	<div class="card">
 		<h2>Edit Compensation</h2>
 		
