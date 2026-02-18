@@ -109,33 +109,33 @@
 
             <div class="form-group">
                 <label>First Name</label>
-                <form:input path="firstName" type="text" value="${ user.firstName }"/>
+                <form:input path="firstName" type="text"/>
                 <form:errors path="firstName" cssClass="error"/>
                
             </div>
-<input type="hidden" name="id" value="${ id }" />
 
             <div class="form-group">
                 <label>Middle Name</label>
-                <form:input path="middleName" type="text" value="${ user.middleName }"/>
+                <form:input path="middleName" type="text"/>
                 <form:errors path="middleName" cssClass="error"/>
             </div>
+<form:hidden path="id"/>
 
             <div class="form-group">
                 <label>Last Name</label>
-                <form:input path="lastName" type="text" value="${ user.lastName}"/>
+                <form:input path="lastName" type="text" />
                 <form:errors path="lastName" cssClass="error"/>
             </div>
 
             <div class="form-group">
                 <label>Date of Birth</label>
-                <form:input path="birthDate" type="date" value="${ user.birthDate }"/>
+                <form:input path="birthDate" type="date"/>
                 <form:errors path="birthDate" cssClass="error"/>
             </div>
 
             <div class="form-group">
                 <label>Position</label>
-                <form:input path="position" type="text" value="${ user.position }"/>
+                <form:input path="position" type="text" />
                 <form:errors path="position" cssClass="error"/>
             </div>
 <c:if test="${not empty duplicateError}">

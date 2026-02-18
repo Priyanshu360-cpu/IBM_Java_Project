@@ -11,6 +11,16 @@ import javax.validation.constraints.Size;
 import org.springframework.format.annotation.DateTimeFormat;
 
 public class EmployeeDTO {
+	private Long id;
+	
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
 
     @NotBlank(message="First Name cant be empty")
     @Size(min = 2, max = 50, message = "First Name must be 2-50 characters")

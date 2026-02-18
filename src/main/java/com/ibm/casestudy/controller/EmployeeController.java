@@ -89,23 +89,25 @@ public class EmployeeController {
 	}
 
 	@PostMapping("/edit")
-	public String editEmployee(@Valid @ModelAttribute("userDTO") EmployeeDTO userDTO, BindingResult result,
-			@RequestParam("id") Long id, Model model) {
+	public String editEmployee(
+	        @Valid @ModelAttribute("userDTO") EmployeeDTO userDTO,
+	        BindingResult result,
+	        Model model) {
 
-		if (result.hasErrors()) {
-			model.addAttribute("id", id);
-			return "editPage";
-		}
-		try {
-			service.editUser(id, userDTO);
-		} catch (DuplicateEmployeeException ex) {
-			model.addAttribute("users", service.getAllUsers());
-			model.addAttribute("duplicateError", ex.getMessage());
-			return "editPage";
-		}
+	    if (result.hasErrors()) {
+	        return "editPage";
+	    }
 
-		return "redirect:/employee/?editsuccess=true";
+	    try {
+	        service.editUser(userDTO.getId(), userDTO);
+	    } catch (DuplicateEmployeeException ex) {
+	        model.addAttribute("duplicateError", ex.getMessage());
+	        return "editPage";
+	    }
+
+	    return "redirect:/employee/?editsuccess=true";
 	}
+
 
 	@GetMapping("/edit-employee")
 	public String editScreen(@RequestParam("id") Long id, Model model) {
@@ -124,6 +126,7 @@ public class EmployeeController {
 		userDTO.setLastName(user.getLastName());
 		userDTO.setBirthDate(user.getBirthDate());
 		userDTO.setPosition(user.getPosition());
+		userDTO.setId(user.getId());
 
 		model.addAttribute("userDTO", userDTO);
 		model.addAttribute("id", id);

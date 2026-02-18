@@ -215,7 +215,7 @@ table tr:nth-child(even) {
                         Search
                     </button>
 
-                    <a href="${pageContext.request.contextPath}/search"
+                    <a href="${pageContext.request.contextPath}/employee/search"
                         class="btn btn-secondary">
                         Reset
                     </a>
