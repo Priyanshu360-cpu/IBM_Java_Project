@@ -101,7 +101,7 @@
     <div class="card">
         <h2> <a href="/casestudy" style="text-decoration:none; margin-right:10px;">
         ←
-    </a>Edit User</h2>
+    </a>Edit Employee</h2>
 
         <form:form action="${pageContext.request.contextPath}/employee/edit"
                    method="post"
@@ -143,7 +143,7 @@
         ${duplicateError}
     </div>
 </c:if>
-            <button type="submit" class="btn">Save User</button>
+            <button type="submit" class="btn">Save Employee</button>
 
         </form:form>
     </div>
