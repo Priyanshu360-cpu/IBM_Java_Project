@@ -180,7 +180,11 @@ table tr:nth-child(even) {
 </head>
 
 <body>
-
+<c:if test="${param.editsuccess == 'true'}">
+    <script>
+        alert("Compensation Edited successfully!");
+    </script>
+</c:if>
 <div class="container">
 
     <div class="text-center">

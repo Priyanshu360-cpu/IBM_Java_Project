@@ -109,7 +109,7 @@ public class CompensationController {
 	        return "editCompensation";
 	    }
 
-	    return "redirect:/compensation/searchcompensation?editsuccess=true";
+	    return "redirect:/compensation/searchcompensation/?editsuccess=true";
 	}
 
 

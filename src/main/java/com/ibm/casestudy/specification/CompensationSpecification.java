@@ -40,7 +40,6 @@ public class CompensationSpecification {
 	                    cb.equal(root.get("date"), singleDate));
 	        }
 
-	        // ✅ Month Range
 	        if (startDate != null && endDate != null) {
 	            predicate = cb.and(predicate,
 	                    cb.between(root.get("date"),

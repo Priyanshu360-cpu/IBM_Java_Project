@@ -5,7 +5,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>User Search</title>
+<title>Employee Search</title>
 
 <style>
 body {
